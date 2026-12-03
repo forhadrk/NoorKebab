@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Noor's Kebab &amp; Pizza House | Website Design Options</title>
+<meta name="description" content="Four website design options for Noor's Kebab & Pizza House, Canning Vale.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Inter:wght@400;500;700;800&display=swap" rel="stylesheet">
+<style>
+  :root{--yellow:#FCDA25;--ink:#2A272C;--cream:#FFF6D6;--muted:#6b6670;--line:rgba(42,39,44,.12)}
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{font-family:Inter,system-ui,sans-serif;background:#F6F3EA;color:var(--ink);line-height:1.5;overflow-x:hidden}
+  a{color:inherit;text-decoration:none}
+  .wrap{max-width:1200px;margin:0 auto;padding:0 16px}
+
+  .head{background:var(--ink);color:var(--cream);padding:56px 0 120px;position:relative;overflow:hidden}
+  .head::after{content:"";position:absolute;right:-120px;top:-120px;width:420px;height:420px;border-radius:50%;background:var(--yellow);opacity:.95}
+  .head .wrap{position:relative;z-index:1}
+  .brand{font-family:Anton,Impact,sans-serif;font-size:22px;letter-spacing:1px;color:var(--yellow)}
+  .head h1{font-family:Anton,Impact,sans-serif;font-size:clamp(44px,8vw,96px);line-height:.95;text-transform:uppercase;margin:18px 0 16px;max-width:820px}
+  .head h1 span{color:var(--yellow)}
+  .head p{max-width:560px;opacity:.8;font-size:18px}
+  .jump{display:flex;gap:10px;flex-wrap:wrap;margin-top:28px}
+  .jump a{border:1px solid rgba(255,246,214,.3);border-radius:999px;padding:8px 16px;font-weight:700;font-size:14px}
+  .jump a:hover{background:var(--yellow);color:var(--ink);border-color:var(--yellow)}
+
+  .list{margin-top:-72px;position:relative;z-index:2;display:grid;gap:28px;padding-bottom:64px}
+  .opt{background:#fff;border-radius:28px;padding:28px;display:grid;grid-template-columns:1.45fr 1fr;gap:36px;align-items:center;box-shadow:0 30px 60px -40px rgba(42,39,44,.45);border:1px solid var(--line)}
+  .opt:nth-child(even) .shots{order:2}
+
+  .shots{position:relative;padding-bottom:34px;padding-right:44px}
+  .browser{border-radius:14px;overflow:hidden;border:1px solid var(--line);background:#fff;box-shadow:0 20px 40px -20px rgba(42,39,44,.35);display:block;transition:transform .25s}
+  .browser:hover{transform:translateY(-4px)}
+  .browser .bar{height:30px;background:#EDEAE2;display:flex;align-items:center;gap:6px;padding:0 12px}
+  .browser .bar i{width:10px;height:10px;border-radius:50%;background:#d0ccc2}
+  .browser .bar i:nth-child(1){background:#ff6058}.browser .bar i:nth-child(2){background:#ffbd2e}.browser .bar i:nth-child(3){background:#28c940}
+  .browser img{display:block;width:100%;height:auto;aspect-ratio:1280/860;object-fit:cover;object-position:top}
+  .phone{position:absolute;right:0;bottom:0;width:27%;border-radius:26px;border:7px solid var(--ink);overflow:hidden;background:var(--ink);box-shadow:0 24px 40px -16px rgba(42,39,44,.6)}
+  .phone img{display:block;width:100%;height:auto;aspect-ratio:390/844;object-fit:cover;object-position:top}
+
+  .num{font-family:Anton,Impact,sans-serif;font-size:20px;color:var(--muted);letter-spacing:1px}
+  .opt h2{font-family:Anton,Impact,sans-serif;font-size:clamp(36px,4.5vw,54px);line-height:1;text-transform:uppercase;margin:6px 0 10px}
+  .opt .desc{color:var(--muted);font-size:16px}
+  .sw{display:flex;gap:6px;margin:16px 0}
+  .sw span{width:30px;height:30px;border-radius:50%;border:1px solid var(--line)}
+  .feat{list-style:none;display:grid;gap:8px;margin:4px 0 22px}
+  .feat li{display:flex;gap:10px;font-size:15px}
+  .feat li::before{content:"✓";flex:0 0 22px;height:22px;border-radius:50%;background:var(--yellow);display:grid;place-items:center;font-size:12px;font-weight:800}
+  .btns{display:flex;gap:10px;flex-wrap:wrap}
+  .btn{display:inline-flex;align-items:center;gap:8px;padding:14px 22px;border-radius:999px;font-weight:800}
+  .btn-d{background:var(--ink);color:var(--yellow)}
+  .btn-l{border:2px solid var(--ink)}
+  .best-for{display:inline-block;background:var(--cream);border-radius:999px;padding:5px 12px;font-size:13px;font-weight:700;margin-top:4px}
+
+  .note{background:var(--ink);color:var(--cream);border-radius:24px;padding:28px;display:grid;grid-template-columns:auto 1fr;gap:20px;align-items:center;margin-bottom:56px}
+  .note .ic{width:56px;height:56px;border-radius:16px;background:var(--yellow);color:var(--ink);display:grid;place-items:center;font-size:26px}
+  .note h3{font-size:20px;margin-bottom:4px;color:var(--yellow)}
+  .note p{opacity:.8}
+  footer{text-align:center;color:var(--muted);font-size:13px;padding:0 16px 40px}
+
+  @media (max-width:900px){
+    .opt{grid-template-columns:1fr;gap:24px;padding:20px}
+    .opt:nth-child(even) .shots{order:0}
+    .head{padding:40px 0 110px}
+    .head::after{width:220px;height:220px;right:-110px;top:auto;bottom:-40px}
+    .note{grid-template-columns:1fr}
+  }
+</style>
+</head>
+<body>
+
+<div class="head">
+  <div class="wrap">
+    <div class="brand">NOOR'S KEBAB &amp; PIZZA HOUSE</div>
+    <h1>Choose your <span>new website</span></h1>
+    <p>Four design options, all with the full menu, online ordering for pick up and mobile-friendly layouts. Tap any design to try it live.</p>
+    <nav class="jump">
+      <a href="#d1">1 · Bold Pop</a>
+      <a href="#d2">2 · Night Grill</a>
+      <a href="#d3">3 · Fresh &amp; Clean</a>
+      <a href="#d4">4 · App Style</a>
+    </nav>
+  </div>
+</div>
+
+<main class="wrap list">
+
+  <article class="opt" id="d1">
+    <div class="shots">
+      <a class="browser" href="design-1.html"><div class="bar"><i></i><i></i><i></i></div><img src="snapshots/design-1-desktop.png" alt="Design 1 desktop preview"></a>
+      <a class="phone" href="design-1.html"><img src="snapshots/design-1-mobile.png" alt="Design 1 mobile preview"></a>
+    </div>
+    <div>
+      <span class="num">DESIGN 01</span>
+      <h2>Bold Pop</h2>
+      <p class="desc">Bright lemon yellow with a giant headline and a spinning pizza. Loud, fun and impossible to miss, like a street-food poster.</p>
+      <div class="sw"><span style="background:#FCDA25"></span><span style="background:#2A272C"></span><span style="background:#FFF6D6"></span></div>
+      <ul class="feat">
+        <li>Crowd favourites with one-tap add</li>
+        <li>Full menu on one page with a sticky category bar</li>
+        <li>Tap a price to add that exact size</li>
+      </ul>
+      <span class="best-for">Best for: standing out and grabbing attention</span>
+      <div class="btns" style="margin-top:18px"><a class="btn btn-d" href="design-1.html">Open design →</a></div>
+    </div>
+  </article>
+
+  <article class="opt" id="d2">
+    <div class="shots">
+      <a class="browser" href="design-2.html"><div class="bar"><i></i><i></i><i></i></div><img src="snapshots/design-2-desktop.png" alt="Design 2 desktop preview"></a>
+      <a class="phone" href="design-2.html"><img src="snapshots/design-2-mobile.png" alt="Design 2 mobile preview"></a>
+    </div>
+    <div>
+      <span class="num">DESIGN 02</span>
+      <h2>Night Grill</h2>
+      <p class="desc">Dark charcoal with glowing yellow accents and a doner illustration. Moody, modern and premium, like a late-night grill house.</p>
+      <div class="sw"><span style="background:#1E1C20"></span><span style="background:#FCDA25"></span><span style="background:#FFF6D6"></span></div>
+      <ul class="feat">
+        <li>Menu cards with a size picker in each card</li>
+        <li>Key facts strip: rating, halal, hours, pick up</li>
+        <li>Order window pops up in the middle (slides up on phones)</li>
+      </ul>
+      <span class="best-for">Best for: a premium, modern look</span>
+      <div class="btns" style="margin-top:18px"><a class="btn btn-d" href="design-2.html">Open design →</a></div>
+    </div>
+  </article>
+
+  <article class="opt" id="d3">
+    <div class="shots">
+      <a class="browser" href="design-3.html"><div class="bar"><i></i><i></i><i></i></div><img src="snapshots/design-3-desktop.png" alt="Design 3 desktop preview"></a>
+      <a class="phone" href="design-3.html"><img src="snapshots/design-3-mobile.png" alt="Design 3 mobile preview"></a>
+    </div>
+    <div>
+      <span class="num">DESIGN 03</span>
+      <h2>Fresh &amp; Clean</h2>
+      <p class="desc">Light cream background, elegant serif headings and yellow highlighter touches. Calm and easy to read, like a printed café menu.</p>
+      <div class="sw"><span style="background:#FFFBEF"></span><span style="background:#2A272C"></span><span style="background:#FCDA25"></span></div>
+      <ul class="feat">
+        <li>Classic menu layout with dotted price lines</li>
+        <li>Order panel always visible beside the menu on desktop</li>
+        <li>Big category tiles to jump straight to food</li>
+      </ul>
+      <span class="best-for">Best for: families and easy reading</span>
+      <div class="btns" style="margin-top:18px"><a class="btn btn-d" href="design-3.html">Open design →</a></div>
+    </div>
+  </article>
+
+  <article class="opt" id="d4">
+    <div class="shots">
+      <a class="browser" href="design-4.html"><div class="bar"><i></i><i></i><i></i></div><img src="snapshots/design-4-desktop.png" alt="Design 4 desktop preview"></a>
+      <a class="phone" href="design-4.html"><img src="snapshots/design-4-mobile.png" alt="Design 4 mobile preview"></a>
+    </div>
+    <div>
+      <span class="num">DESIGN 04</span>
+      <h2>App Style</h2>
+      <p class="desc">Feels like a food delivery app: rounded cards, category icons and a search bar. Very familiar for customers who order on their phone.</p>
+      <div class="sw"><span style="background:#FCDA25"></span><span style="background:#2A272C"></span><span style="background:#F6F4EE"></span></div>
+      <ul class="feat">
+        <li>Search the menu (try “doner” or “chips”)</li>
+        <li>Pick size and quantity in a pop-up before adding</li>
+        <li>Swipeable “Popular right now” row</li>
+      </ul>
+      <span class="best-for">Best for: phone-first customers</span>
+      <div class="btns" style="margin-top:18px"><a class="btn btn-d" href="design-4.html">Open design →</a></div>
+    </div>
+  </article>
+
+  <div class="note">
+    <div class="ic">💡</div>
+    <div>
+      <h3>All four designs include</h3>
+      <p>The full menu and prices, halal sign, opening hours, address with directions, Uber Eats &amp; DoorDash links, and online ordering for pick up with a confirmation message. Colours, wording and photos can be changed on whichever design you choose.</p>
+    </div>
+  </div>
+</main>
+
+<footer>Design options for Noor's Kebab &amp; Pizza House · Shop 8/395 Warton Rd, Canning Vale WA 6155</footer>
+
+</body>
+</html>

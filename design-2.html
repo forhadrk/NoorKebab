@@ -1,0 +1,394 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Noor's Kebab &amp; Pizza House | Design 2 – Night Grill</title>
+<meta name="description" content="Turkish kebabs, meat boxes, pide, gözleme and pizza in Canning Vale WA. Halal. Open 7 days 10:30am–9pm.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Space+Grotesk:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#1E1C20;          /* deeper charcoal */
+    --panel:#2A272C;       /* charcoal */
+    --panel2:#35313A;
+    --yellow:#FCDA25;
+    --cream:#FFF6D6;
+    --muted:#A9A3AE;
+    --line:rgba(255,246,214,.12);
+    --display:"Bebas Neue",Impact,sans-serif;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{font-family:"Space Grotesk",system-ui,sans-serif;background:var(--bg);color:var(--cream);line-height:1.5;overflow-x:hidden}
+  a{color:inherit;text-decoration:none}
+  button{font:inherit;cursor:pointer;border:0;background:none;color:inherit}
+  .wrap{max-width:1200px;margin:0 auto;padding:0 16px}
+  .y{color:var(--yellow)}
+
+  /* Header */
+  header{position:sticky;top:0;z-index:50;background:rgba(30,28,32,.92);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+  .nav{height:68px;display:flex;align-items:center;justify-content:space-between;gap:16px}
+  .logo{font-family:var(--display);font-size:32px;letter-spacing:1px;color:var(--yellow);line-height:1}
+  .logo span{color:var(--cream)}
+  .links{display:flex;gap:28px;font-weight:500;color:var(--muted)}
+  .links a:hover{color:var(--yellow)}
+  .nav-r{display:flex;gap:8px;align-items:center}
+  .bag{display:flex;align-items:center;gap:10px;background:var(--yellow);color:var(--bg);font-weight:700;padding:10px 16px;border-radius:10px}
+  .bag b{background:var(--bg);color:var(--yellow);min-width:22px;height:22px;border-radius:6px;display:grid;place-items:center;font-size:12px;padding:0 6px}
+  .burger{display:none;width:42px;height:42px;border:1px solid var(--line);border-radius:10px;place-items:center}
+  .burger i{display:block;width:18px;height:2px;background:var(--cream);box-shadow:0 -6px 0 var(--cream),0 6px 0 var(--cream)}
+
+  /* Hero */
+  .hero{padding:64px 0 40px;position:relative;overflow:hidden}
+  .hero::before{content:"";position:absolute;right:-200px;top:-120px;width:700px;height:700px;border-radius:50%;background:radial-gradient(circle,rgba(252,218,37,.22),transparent 60%)}
+  .hero-grid{display:grid;grid-template-columns:1.1fr .9fr;gap:40px;align-items:center;position:relative}
+  .kick{display:inline-flex;gap:10px;align-items:center;border:1px solid var(--line);border-radius:999px;padding:6px 14px;font-size:13px;color:var(--muted)}
+  .kick .dot{width:8px;height:8px;border-radius:50%;background:#3ddc84;box-shadow:0 0 10px #3ddc84}
+  h1{font-family:var(--display);font-size:clamp(64px,11vw,150px);line-height:.88;letter-spacing:1px;margin:18px 0}
+  h1 .hl{color:var(--bg);background:var(--yellow);padding:0 12px;display:inline-block;transform:rotate(-2deg)}
+  .lead{font-size:18px;color:var(--muted);max-width:480px}
+  .cta{display:flex;gap:12px;flex-wrap:wrap;margin-top:28px}
+  .btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:15px 24px;border-radius:12px;font-weight:700}
+  .btn-y{background:var(--yellow);color:var(--bg)}
+  .btn-o{border:1px solid var(--line);color:var(--cream)}
+  .btn-o:hover{border-color:var(--yellow);color:var(--yellow)}
+  .art{position:relative;display:grid;place-items:center}
+  .art .ring{position:absolute;width:88%;aspect-ratio:1;border-radius:50%;border:2px dashed rgba(252,218,37,.35);animation:spin 40s linear infinite}
+  @keyframes spin{to{transform:rotate(360deg)}}
+  .art svg.doner{width:78%;height:auto;position:relative;filter:drop-shadow(0 30px 40px rgba(0,0,0,.5))}
+  .art .halal{position:absolute;right:4%;bottom:6%}
+  @media (prefers-reduced-motion:reduce){.art .ring{animation:none}}
+
+  .stats{display:grid;grid-template-columns:repeat(4,1fr);border:1px solid var(--line);border-radius:16px;margin-top:48px;overflow:hidden}
+  .stat{padding:20px;border-right:1px solid var(--line)}
+  .stat:last-child{border-right:0}
+  .stat b{font-family:var(--display);font-size:36px;color:var(--yellow);display:block;line-height:1}
+  .stat span{font-size:13px;color:var(--muted)}
+
+  /* Sections */
+  section{padding:80px 0}
+  .sec-h{display:flex;justify-content:space-between;align-items:end;gap:16px;flex-wrap:wrap;margin-bottom:28px}
+  .sec-h h2{font-family:var(--display);font-size:clamp(48px,7vw,84px);line-height:.9;letter-spacing:1px}
+  .sec-h p{color:var(--muted);max-width:380px}
+
+  /* Menu */
+  .filters{display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;padding-bottom:6px;margin-bottom:24px}
+  .filters::-webkit-scrollbar{display:none}
+  .f{flex:0 0 auto;padding:10px 18px;border:1px solid var(--line);border-radius:10px;color:var(--muted);font-weight:500;white-space:nowrap}
+  .f.on{background:var(--yellow);border-color:var(--yellow);color:var(--bg);font-weight:700}
+  .note{color:var(--muted);font-size:14px;margin:-10px 0 20px;min-height:21px}
+  .grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+  .card{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:20px;display:flex;flex-direction:column;gap:10px;transition:border-color .2s,transform .2s}
+  .card:hover{border-color:rgba(252,218,37,.5);transform:translateY(-2px)}
+  .card-h{display:flex;justify-content:space-between;gap:10px;align-items:flex-start}
+  .card h3{font-size:18px;font-weight:700;line-height:1.25}
+  .card .from{font-family:var(--display);font-size:28px;color:var(--yellow);line-height:1;white-space:nowrap}
+  .card p{color:var(--muted);font-size:14px;flex:1}
+  .tag{display:inline-block;font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:1px;padding:3px 8px;border-radius:6px;margin-right:6px}
+  .tag.hot{background:var(--yellow);color:var(--bg)}
+  .tag.veg{background:#2f4f37;color:#9be3ad}
+  .seg{display:flex;flex-wrap:wrap;gap:6px}
+  .seg button{padding:7px 10px;border:1px solid var(--line);border-radius:8px;font-size:13px;color:var(--muted)}
+  .seg button.on{border-color:var(--yellow);color:var(--yellow);background:rgba(252,218,37,.08)}
+  .add{background:var(--yellow);color:var(--bg);font-weight:700;padding:12px;border-radius:10px;display:flex;justify-content:space-between}
+  .add:active{transform:scale(.98)}
+  .extras{margin-top:20px;border:1px dashed rgba(252,218,37,.4);color:var(--muted);border-radius:12px;padding:12px 16px;font-size:14px;display:none}
+
+  /* Visit */
+  .visit{display:grid;grid-template-columns:1.2fr 1fr;gap:16px}
+  .box{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:28px}
+  .box h3{font-size:13px;letter-spacing:2px;text-transform:uppercase;color:var(--yellow);margin-bottom:10px}
+  .box .big{font-family:var(--display);font-size:44px;line-height:.95;letter-spacing:1px}
+  .box p{color:var(--muted)}
+  .box .row{display:flex;gap:10px;flex-wrap:wrap;margin-top:20px}
+  .mapart{height:100%;min-height:220px;border-radius:16px;background:
+      linear-gradient(var(--line) 1px,transparent 1px) 0 0/32px 32px,
+      linear-gradient(90deg,var(--line) 1px,transparent 1px) 0 0/32px 32px,var(--panel);
+      position:relative;border:1px solid var(--line);display:grid;place-items:center}
+  .pin{width:64px;height:64px;border-radius:50% 50% 50% 0;transform:rotate(-45deg);background:var(--yellow);display:grid;place-items:center;box-shadow:0 10px 30px rgba(252,218,37,.35)}
+  .pin span{transform:rotate(45deg);font-size:26px}
+  .stack{display:grid;gap:16px}
+
+  footer{border-top:1px solid var(--line);padding:28px 0;color:var(--muted);font-size:14px}
+  footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px}
+
+  /* Order modal / sheet */
+  .scrim{position:fixed;inset:0;background:rgba(0,0,0,.6);opacity:0;pointer-events:none;transition:.25s;z-index:90}
+  .sheet{position:fixed;z-index:100;background:var(--panel);border:1px solid var(--line);display:flex;flex-direction:column;
+         left:50%;top:50%;width:min(520px,94vw);max-height:88vh;border-radius:20px;transform:translate(-50%,-46%) scale(.96);opacity:0;pointer-events:none;transition:.25s}
+  body.open .scrim{opacity:1;pointer-events:auto}
+  body.open .sheet{transform:translate(-50%,-50%);opacity:1;pointer-events:auto}
+  .sh-h{display:flex;justify-content:space-between;align-items:center;padding:18px 20px;border-bottom:1px solid var(--line)}
+  .sh-h h3{font-family:var(--display);font-size:34px;letter-spacing:1px;line-height:1}
+  .x{width:38px;height:38px;border-radius:10px;border:1px solid var(--line)}
+  .sh-b{padding:16px 20px;overflow-y:auto;flex:1}
+  .ln{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:12px 0;border-bottom:1px solid var(--line)}
+  .ln small{color:var(--muted);display:block}
+  .q{display:flex;align-items:center;gap:8px}
+  .q button{width:30px;height:30px;border-radius:8px;border:1px solid var(--line);font-weight:700}
+  .q button:hover{border-color:var(--yellow);color:var(--yellow)}
+  .empty{text-align:center;color:var(--muted);padding:36px 0}
+  .form{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:18px}
+  .form .full{grid-column:1/-1}
+  .form label{display:block;font-size:12px;color:var(--muted);margin-bottom:4px;text-transform:uppercase;letter-spacing:1px}
+  .form input{width:100%;padding:12px;border-radius:10px;border:1px solid var(--line);background:var(--bg);color:var(--cream);font:inherit}
+  .form input:focus{outline:2px solid var(--yellow);border-color:transparent}
+  .pick{grid-column:1/-1;font-size:13px;color:var(--muted)}
+  .sh-f{padding:16px 20px;border-top:1px solid var(--line)}
+  .tot{display:flex;justify-content:space-between;font-weight:700;margin-bottom:12px;font-size:18px}
+  .submit{width:100%;background:var(--yellow);color:var(--bg);font-weight:700;padding:16px;border-radius:12px;font-size:16px}
+  .submit:disabled{opacity:.35;cursor:not-allowed}
+  .done{display:none;text-align:center;padding:10px 0}
+  .done.show{display:block}
+  .tick{width:76px;height:76px;margin:6px auto 14px;border-radius:50%;background:var(--yellow);color:var(--bg);display:grid;place-items:center;font-size:38px;font-weight:700;box-shadow:0 0 0 10px rgba(252,218,37,.15)}
+  .done h4{font-family:var(--display);font-size:40px;letter-spacing:1px;line-height:1}
+  .done p{color:var(--muted);margin-top:8px}
+  .rcpt{background:var(--bg);border:1px dashed var(--line);border-radius:12px;padding:14px;text-align:left;font-family:ui-monospace,Consolas,monospace;font-size:13px;white-space:pre-wrap;margin:16px 0;color:var(--cream)}
+
+  .toast{position:fixed;left:50%;bottom:24px;transform:translate(-50%,140px);background:var(--yellow);color:var(--bg);font-weight:700;padding:12px 18px;border-radius:12px;z-index:120;transition:.3s;white-space:nowrap;max-width:92vw;overflow:hidden;text-overflow:ellipsis}
+  .toast.show{transform:translate(-50%,0)}
+  .mbar{display:none}
+
+  @media (max-width:980px){
+    .grid{grid-template-columns:1fr 1fr}
+    .hero-grid{grid-template-columns:1fr}
+    .art{max-width:420px;margin:0 auto;width:100%}
+  }
+  @media (max-width:760px){
+    .links{display:none;position:absolute;top:68px;left:0;right:0;flex-direction:column;gap:0;background:var(--bg);border-bottom:1px solid var(--line)}
+    .links.show{display:flex}
+    .links a{padding:16px;border-top:1px solid var(--line);color:var(--cream);font-weight:700}
+    .burger{display:grid}
+    .bag span{display:none}
+    .logo{font-size:26px}
+    .logo span{display:none}
+    .hero{padding:36px 0 24px}
+    .stats{grid-template-columns:1fr 1fr}
+    .stat:nth-child(2){border-right:0}
+    .stat:nth-child(-n+2){border-bottom:1px solid var(--line)}
+    section{padding:56px 0}
+    .grid,.visit{grid-template-columns:1fr}
+    .form{grid-template-columns:1fr}
+    .sheet{left:0;right:0;top:auto;bottom:0;width:100%;max-height:92vh;border-radius:20px 20px 0 0;transform:translateY(100%);opacity:1}
+    body.open .sheet{transform:none}
+    .mbar{display:flex;position:fixed;left:12px;right:12px;bottom:12px;z-index:60;background:var(--yellow);color:var(--bg);border-radius:14px;padding:14px 18px;justify-content:space-between;font-weight:700;transform:translateY(150%);transition:.3s;box-shadow:0 10px 30px rgba(0,0,0,.4)}
+    .mbar.show{transform:none}
+    .toast{bottom:84px}
+    body{padding-bottom:80px}
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap nav">
+    <a href="#top" class="logo">NOOR'S <span>KEBAB &amp; PIZZA</span></a>
+    <nav class="links" id="links">
+      <a href="#menu">Menu</a>
+      <a href="#visit">Visit</a>
+      <a href="#delivery">Delivery</a>
+    </nav>
+    <div class="nav-r">
+      <button class="bag" onclick="openOrder()"><span>Order</span><b id="count">0</b></button>
+      <button class="burger" id="burger" aria-label="Open menu"><i></i></button>
+    </div>
+  </div>
+</header>
+
+<main id="top">
+  <div class="hero">
+    <div class="wrap">
+      <div class="hero-grid">
+        <div>
+          <span class="kick"><span class="dot"></span>Open 7 days · 10:30am – 9pm</span>
+          <h1>Hot off<br>the <span class="hl">grill</span></h1>
+          <p class="lead">Turkish kebabs, loaded meat boxes, fresh pide and homemade pizza. Made to order in Canning Vale.</p>
+          <div class="cta">
+            <a class="btn btn-y" href="#menu">Order online →</a>
+            <a class="btn btn-o" href="tel:0893104036">📞 (08) 9310 4036</a>
+          </div>
+        </div>
+        <div class="art" aria-hidden="true">
+          <div class="ring"></div>
+          <!-- Doner rotisserie illustration -->
+          <svg class="doner" viewBox="0 0 300 360">
+            <rect x="146" y="10" width="8" height="330" rx="4" fill="#9a949f"/>
+            <path d="M95 50 Q150 30 205 50 L190 290 Q150 305 110 290 Z" fill="#8B4A1F"/>
+            <path d="M100 75 Q150 58 200 75" stroke="#B86A2E" stroke-width="10" fill="none"/>
+            <path d="M103 110 Q150 94 197 110" stroke="#6E3815" stroke-width="8" fill="none"/>
+            <path d="M105 145 Q150 130 195 145" stroke="#B86A2E" stroke-width="10" fill="none"/>
+            <path d="M107 180 Q150 166 193 180" stroke="#6E3815" stroke-width="8" fill="none"/>
+            <path d="M109 215 Q150 202 191 215" stroke="#B86A2E" stroke-width="10" fill="none"/>
+            <path d="M111 250 Q150 238 189 250" stroke="#6E3815" stroke-width="8" fill="none"/>
+            <path d="M190 60 L205 50 L190 290 L180 292 Z" fill="#FCDA25" opacity=".35"/>
+            <ellipse cx="150" cy="44" rx="58" ry="12" fill="#A85A25"/>
+            <ellipse cx="150" cy="318" rx="80" ry="14" fill="#35313A"/>
+            <rect x="80" y="300" width="140" height="18" rx="6" fill="#4a4550"/>
+            <circle cx="150" cy="16" r="10" fill="#FCDA25"/>
+          </svg>
+          <div class="halal" id="halal"></div>
+        </div>
+      </div>
+      <div class="stats">
+        <div class="stat"><b>4.3 ★</b><span>64 Google reviews</span></div>
+        <div class="stat"><b>Halal</b><span>WA Halal Authority certified</span></div>
+        <div class="stat"><b>7 days</b><span>10:30am – 9pm</span></div>
+        <div class="stat"><b>Pick up</b><span>Order online, pay in store</span></div>
+      </div>
+    </div>
+  </div>
+
+  <section id="menu">
+    <div class="wrap">
+      <div class="sec-h">
+        <h2>The <span class="y">menu</span></h2>
+        <p>Choose a size, add to your order, submit and pick up. Prices in AUD.</p>
+      </div>
+      <div class="filters" id="filters"></div>
+      <p class="note" id="note"></p>
+      <div class="grid" id="grid"></div>
+      <p class="extras" id="extras"></p>
+    </div>
+  </section>
+
+  <section id="visit" style="padding-top:0">
+    <div class="wrap">
+      <div class="sec-h"><h2>Pull <span class="y">up</span></h2></div>
+      <div class="visit">
+        <a class="mapart" href="" id="mapLink" target="_blank" rel="noopener" aria-label="Open in Google Maps"><div class="pin"><span>🥙</span></div></a>
+        <div class="stack">
+          <div class="box">
+            <h3>Address</h3>
+            <p class="big">Shop 8/395 Warton Rd</p>
+            <p>Canning Vale WA 6155 · Amherst Commercial Centre</p>
+            <div class="row"><a class="btn btn-y" id="dirLink" href="" target="_blank" rel="noopener">Get directions</a><a class="btn btn-o" href="tel:0893104036">Call us</a></div>
+          </div>
+          <div class="box" id="delivery">
+            <h3>Delivery</h3>
+            <p>Want it at your door? We're on the delivery apps.</p>
+            <div class="row"><a class="btn btn-o" id="uber" target="_blank" rel="noopener">Uber Eats</a><a class="btn btn-o" id="dd" target="_blank" rel="noopener">DoorDash</a></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <span>© <span id="yr"></span> Noor's Kebab &amp; Pizza House</span>
+    <span>Shop 8/395 Warton Rd, Canning Vale · (08) 9310 4036</span>
+  </div>
+</footer>
+
+<button class="mbar" id="mbar" onclick="openOrder()"><span>View order (<span id="mcount">0</span>)</span><span id="mtotal">$0.00</span></button>
+
+<div class="scrim" onclick="closeOrder()"></div>
+<div class="sheet" role="dialog" aria-label="Your order">
+  <div class="sh-h"><h3 id="shTitle">Your order</h3><button class="x" onclick="closeOrder()" aria-label="Close">✕</button></div>
+  <div class="sh-b">
+    <div id="build">
+      <div id="lines"></div>
+      <div class="form" id="form">
+        <p class="pick">🛍️ Pick up from Shop 8/395 Warton Rd · pay at the counter</p>
+        <div><label for="name">Name</label><input id="name" autocomplete="name"></div>
+        <div><label for="phone">Phone</label><input id="phone" type="tel" autocomplete="tel"></div>
+        <div><label for="time">Pick up time</label><input id="time" placeholder="ASAP"></div>
+        <div><label for="notes">Notes / extras</label><input id="notes" placeholder="e.g. no onion"></div>
+      </div>
+    </div>
+    <div class="done" id="done">
+      <div class="tick">✓</div>
+      <h4>Order received!</h4>
+      <p>Thanks <b id="dName"></b>, your order <b class="y" id="dNum"></b> is in. Ready for pick up <b id="dTime"></b>.</p>
+      <div class="rcpt" id="rcpt"></div>
+      <p style="font-size:13px">Need a change? Call <a href="tel:0893104036" class="y">(08) 9310 4036</a></p>
+      <button class="submit" style="margin-top:16px" onclick="finish()">Done</button>
+    </div>
+  </div>
+  <div class="sh-f" id="foot">
+    <div class="tot"><span>Total</span><span id="total">$0.00</span></div>
+    <button class="submit" id="submit" onclick="send()">Submit order</button>
+  </div>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script src="shared/menu-data.js"></script>
+<script src="shared/order.js"></script>
+<script>
+  const $ = id => document.getElementById(id);
+  $("yr").textContent = new Date().getFullYear();
+  $("halal").innerHTML = halalSVG(96);
+  ["mapLink","dirLink"].forEach(i => $(i).href = SHOP.maps);
+  $("uber").href = SHOP.uber; $("dd").href = SHOP.doordash;
+
+  let cat = 0;
+  const chosen = {};   // item index -> size index
+
+  function drawMenu(){
+    $("filters").innerHTML = MENU.map((c,i) => `<button class="f ${i===cat?'on':''}" data-c="${i}">${c.cat}</button>`).join("");
+    const c = MENU[cat];
+    $("note").textContent = c.note || "";
+    $("extras").textContent = EXTRAS; $("extras").style.display = c.extras ? "block" : "none";
+    $("grid").innerHTML = c.items.map((it,j) => {
+      const sizes = sizesOf(it), s = chosen[cat+"-"+j] || 0;
+      return `<article class="card">
+        <div class="card-h"><h3>${it.n}</h3><span class="from">${money(sizes[s][1])}</span></div>
+        <p>${it.hot?'<span class="tag hot">Popular</span>':''}${it.veg?'<span class="tag veg">Veg</span>':''}${it.d||""}</p>
+        ${sizes.length > 1 ? `<div class="seg">${sizes.map((x,k)=>`<button class="${k===s?'on':''}" data-sz="${j}:${k}">${x[0]}</button>`).join("")}</div>` : ""}
+        <button class="add" data-add="${j}"><span>Add to order</span><span>+</span></button>
+      </article>`;
+    }).join("");
+  }
+  $("filters").onclick = e => { const b = e.target.closest("[data-c]"); if(!b) return; cat = +b.dataset.c; drawMenu(); };
+  $("grid").onclick = e => {
+    const sz = e.target.closest("[data-sz]");
+    if(sz){ const [j,k] = sz.dataset.sz.split(":"); chosen[cat+"-"+j] = +k; drawMenu(); return; }
+    const a = e.target.closest("[data-add]"); if(!a) return;
+    const it = MENU[cat].items[+a.dataset.add], s = sizesOf(it)[chosen[cat+"-"+a.dataset.add] || 0];
+    toast("✓ " + Cart.add(it.n, s[0], s[1]) + " added");
+  };
+  drawMenu();
+
+  Cart.onChange(({keys,count,total}) => {
+    $("count").textContent = $("mcount").textContent = count;
+    $("total").textContent = $("mtotal").textContent = money2(total);
+    $("mbar").classList.toggle("show", count > 0);
+    $("lines").innerHTML = keys.length ? keys.map((k,i) => `<div class="ln"><div>${escHTML(k)}<small>${money2(Cart.lines[k].price)} each</small></div>
+      <div class="q"><button data-i="${i}" data-d="-1">−</button><span>${Cart.lines[k].qty}</span><button data-i="${i}" data-d="1">+</button></div></div>`).join("")
+      : `<div class="empty">Your order is empty.<br>Pick something from the menu.</div>`;
+    $("form").style.display = keys.length ? "grid" : "none";
+    $("submit").disabled = !keys.length;
+  });
+  $("lines").onclick = e => { const b = e.target.closest("[data-i]"); if(b) Cart.change(Cart.totals().keys[+b.dataset.i], +b.dataset.d); };
+
+  function openOrder(){ document.body.classList.add("open"); $("links").classList.remove("show"); }
+  function closeOrder(){ document.body.classList.remove("open"); }
+  document.addEventListener("keydown", e => e.key === "Escape" && closeOrder());
+  $("burger").onclick = () => $("links").classList.toggle("show");
+  document.querySelectorAll("#links a").forEach(a => a.addEventListener("click", () => $("links").classList.remove("show")));
+
+  async function send(){
+    $("submit").disabled = true;
+    const r = await submitOrder({name:$("name").value, phone:$("phone").value, time:$("time").value, notes:$("notes").value});
+    if(r.error){ toast(r.error); $("submit").disabled = false; if(r.field) $(r.field).focus(); return; }
+    const o = r.order;
+    $("dName").textContent = o.name; $("dNum").textContent = "#" + o.id;
+    $("dTime").textContent = o.pickupTime === "ASAP" ? "as soon as possible" : "at " + o.pickupTime;
+    $("rcpt").textContent = orderSummaryText(o);
+    ["name","phone","time","notes"].forEach(i => $(i).value = "");
+    $("build").style.display = "none"; $("foot").style.display = "none";
+    $("done").classList.add("show"); $("shTitle").textContent = "Thank you";
+  }
+  function finish(){
+    $("build").style.display = ""; $("foot").style.display = "";
+    $("done").classList.remove("show"); $("shTitle").textContent = "Your order";
+    closeOrder();
+  }
+  function toast(m){ const t = $("toast"); t.textContent = m; t.classList.add("show"); clearTimeout(t._h); t._h = setTimeout(() => t.classList.remove("show"), 1700); }
+</script>
+</body>
+</html>
