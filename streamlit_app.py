@@ -14,6 +14,7 @@ Run locally:   streamlit run streamlit_app.py
 """
 
 import base64
+import hashlib
 import json
 import re
 from pathlib import Path
@@ -53,8 +54,25 @@ def read_text(path: Path) -> str:
     return path.read_text(encoding="utf-8-sig")
 
 
-@st.cache_data(show_spinner=False)
-def build_page(filename: str) -> str:
+def site_version() -> str:
+    """Fingerprint of every file the pages are built from.
+
+    It is passed into the cached functions below, so when a push changes any
+    HTML, JS or snapshot (even with streamlit_app.py unchanged) the cache key
+    changes and the pages are rebuilt instead of served from the old cache.
+    """
+    h = hashlib.sha1()
+    files = [ROOT / f for _, f in PAGES.values()]
+    files += sorted((ROOT / "shared").glob("*.js")) + sorted((ROOT / "snapshots").glob("*.png"))
+    for f in files:
+        if f.exists():
+            h.update(f.name.encode())
+            h.update(f.read_bytes())
+    return h.hexdigest()
+
+
+@st.cache_data(show_spinner=False, max_entries=20)
+def build_page(filename: str, version: str) -> str:
     html = read_text(ROOT / filename)
 
     # Inline <script src="shared/xxx.js"></script>
@@ -75,9 +93,9 @@ def build_page(filename: str) -> str:
     return html.replace("</body>", LINK_INTERCEPT + "</body>", 1)
 
 
-@st.cache_data(show_spinner=False)
-def build_viewer(start: str) -> str:
-    pages = {key: build_page(file) for key, (_, file) in PAGES.items()}
+@st.cache_data(show_spinner=False, max_entries=20)
+def build_viewer(start: str, version: str) -> str:
+    pages = {key: build_page(file, version) for key, (_, file) in PAGES.items()}
     # Safe to embed inside <script>: escape "</" so pages can't close the tag
     pages_json = json.dumps(pages).replace("</", "<\\/")
     tabs = "".join(
@@ -147,4 +165,4 @@ start_page = st.query_params.get("page", "index")
 if start_page not in PAGES:
     start_page = "index"
 
-components.html(build_viewer(start_page), height=900, scrolling=False)
+components.html(build_viewer(start_page, site_version()), height=900, scrolling=False)
