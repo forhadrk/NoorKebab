@@ -44,15 +44,48 @@
   .ab-btn.y b{background:var(--ink);color:var(--yellow);border-radius:8px;min-width:22px;height:22px;display:grid;place-items:center;font-size:12px;padding:0 5px}
 
   /* ---------- Store hero ---------- */
-  .cover{height:220px;background:var(--yellow);position:relative;overflow:hidden}
-  .cover::before{content:"";position:absolute;inset:0;opacity:.16;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='56' height='56' viewBox='0 0 56 56'%3E%3Cg fill='none' stroke='%232A272C' stroke-width='2'%3E%3Cpath d='M28 3 L53 28 L28 53 L3 28 Z'/%3E%3Cpath d='M28 15 L41 28 L28 41 L15 28 Z'/%3E%3C/g%3E%3C/svg%3E");background-size:56px 56px}
-  .cover .food{position:absolute;right:6%;top:50%;transform:translateY(-58%);display:flex;gap:6px;font-size:84px;filter:drop-shadow(0 14px 18px rgba(42,39,44,.3))}
-  .cover .food span:nth-child(2){transform:translateY(-22px) rotate(8deg)}
-  .cover .food span:nth-child(3){transform:rotate(-10deg)}
+  /* Hero with pizza-making motion */
+  .hero{position:relative;overflow:hidden;color:#fff;padding:44px 0 128px;
+        background:radial-gradient(900px 520px at 78% 30%,rgba(252,218,37,.16),transparent 60%),
+                   radial-gradient(700px 500px at 10% 100%,rgba(255,150,60,.12),transparent 60%),#1E1C20}
+  .hero::before{content:"";position:absolute;inset:0;opacity:.05;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='56' height='56' viewBox='0 0 56 56'%3E%3Cg fill='none' stroke='%23FCDA25' stroke-width='2'%3E%3Cpath d='M28 3 L53 28 L28 53 L3 28 Z'/%3E%3Cpath d='M28 15 L41 28 L28 41 L15 28 Z'/%3E%3C/g%3E%3C/svg%3E");background-size:56px 56px}
+  .hero-grid{position:relative;display:grid;grid-template-columns:.92fr 1.08fr;gap:44px;align-items:center}
+  .eyebrow{display:inline-flex;align-items:center;gap:8px;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.14);border-radius:999px;padding:6px 14px;font-size:13px;font-weight:600;color:#f3eee4}
+  .eyebrow i{width:8px;height:8px;border-radius:50%;background:var(--yellow);box-shadow:0 0 12px var(--yellow)}
+  .hero h1{font-size:clamp(40px,5.6vw,72px);line-height:1.02;font-weight:800;letter-spacing:-1.5px;margin:18px 0 16px}
+  .hero h1 span{color:var(--yellow)}
+  .hero .lede{font-size:17px;color:#cfc9d3;max-width:470px}
+  .hero-cta{display:flex;gap:10px;flex-wrap:wrap;margin-top:26px}
+  .btn-ghost{background:rgba(255,255,255,.08);color:#fff;border:1px solid rgba(255,255,255,.18)}
+  .btn-ghost:hover{background:rgba(255,255,255,.14)}
+  .hero-stats{display:flex;gap:26px;margin-top:30px;flex-wrap:wrap}
+  .hero-stats b{display:block;font-size:22px;font-weight:800;color:var(--yellow);line-height:1.1}
+  .hero-stats small{color:#b9b3bf;font-size:13px}
+  .stage{position:relative;border-radius:30px;overflow:hidden;background:#1a171b;aspect-ratio:5/4;box-shadow:0 40px 80px -30px rgba(0,0,0,.7),0 0 0 1px rgba(255,255,255,.06);
+         opacity:0;transform:translateY(24px) scale(.98);animation:stageIn .9s .1s cubic-bezier(.2,.7,.2,1) forwards}
+  @keyframes stageIn{to{opacity:1;transform:none}}
+  .hero-copy > *{opacity:0;transform:translateY(16px);animation:copyIn .7s cubic-bezier(.2,.7,.2,1) forwards}
+  .hero-copy > :nth-child(1){animation-delay:.15s}.hero-copy > :nth-child(2){animation-delay:.25s}.hero-copy > :nth-child(3){animation-delay:.35s}
+  .hero-copy > :nth-child(4){animation-delay:.45s}.hero-copy > :nth-child(5){animation-delay:.55s}
+  @keyframes copyIn{to{opacity:1;transform:none}}
+  #pizzaCanvas{position:absolute;inset:0;width:100%;height:100%;display:block}
+  .stage-ui{position:absolute;left:16px;right:16px;bottom:16px;display:flex;align-items:center;gap:10px}
+  .step-pill{display:flex;align-items:center;gap:10px;background:rgba(20,18,22,.72);backdrop-filter:blur(8px);border:1px solid rgba(255,255,255,.12);border-radius:999px;padding:7px 14px 7px 7px;font-weight:700;font-size:14px;color:#fff;max-width:calc(100% - 56px)}
+  .step-pill b{width:28px;height:28px;border-radius:50%;background:var(--yellow);color:var(--ink);display:grid;place-items:center;font-size:13px;flex:0 0 28px}
+  .step-pill span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;transition:opacity .25s}
+  .play{margin-left:auto;width:40px;height:40px;border-radius:50%;background:rgba(20,18,22,.72);border:1px solid rgba(255,255,255,.12);color:#fff;font-size:13px;display:grid;place-items:center}
+  .play:hover{background:var(--yellow);color:var(--ink)}
+  .progress{position:absolute;left:0;right:0;top:0;height:3px;background:rgba(255,255,255,.08)}
+  .progress i{display:block;height:100%;width:0;background:var(--yellow)}
+  .stage-tag{position:absolute;top:16px;left:16px;display:flex;align-items:center;gap:8px;font-size:12px;font-weight:700;letter-spacing:1px;text-transform:uppercase;color:#f3eee4;background:rgba(20,18,22,.6);border-radius:999px;padding:6px 12px}
+  .stage-tag i{width:7px;height:7px;border-radius:50%;background:#ff4d3d;animation:blink 1.4s infinite}
+  @keyframes blink{50%{opacity:.25}}
+  @media (prefers-reduced-motion:reduce){.stage,.hero-copy > *{animation:none;opacity:1;transform:none}}
+  .snap .stage,.snap .hero-copy > *{animation:none;opacity:1;transform:none}
   .store{position:relative;margin-top:-90px;z-index:2}
   .store-card{background:var(--card);border-radius:28px;box-shadow:var(--shadow);padding:24px;display:grid;grid-template-columns:auto 1fr auto;gap:22px;align-items:center}
   .store-logo{width:108px;height:108px;border-radius:28px;background:var(--ink);color:var(--yellow);display:grid;place-items:center;font-weight:800;font-size:46px;border:5px solid #fff;box-shadow:var(--shadow);margin-top:-56px;align-self:start}
-  .store h1{font-size:clamp(24px,3.4vw,34px);font-weight:800;line-height:1.1;letter-spacing:-.5px}
+  .store .store-name{font-size:clamp(24px,3.4vw,34px);font-weight:800;line-height:1.1;letter-spacing:-.5px}
   .cuisine{color:var(--muted);margin-top:4px;font-size:15px}
   .chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
   .chip{display:inline-flex;align-items:center;gap:6px;background:var(--bg);border-radius:999px;padding:6px 12px;font-size:13px;font-weight:600}
@@ -154,14 +187,38 @@
   .done p{color:var(--muted);font-size:14px;margin-top:6px}
   .rcpt{text-align:left;background:var(--bg);border-radius:14px;padding:12px;font-family:ui-monospace,Consolas,monospace;font-size:12px;white-space:pre-wrap;margin:14px 0}
 
-  /* Info */
-  .info{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;padding-bottom:40px}
-  .tile{background:var(--card);border-radius:var(--r);box-shadow:var(--shadow);padding:20px;display:flex;gap:14px}
-  .tile .ic{flex:0 0 46px;height:46px;border-radius:14px;background:var(--soft);display:grid;place-items:center;font-size:22px}
-  .tile h4{font-size:16px;font-weight:800}
-  .tile p{color:var(--muted);font-size:14px}
-  .tile .lnk{display:inline-block;margin-top:8px;font-weight:700;font-size:14px;border-bottom:2px solid var(--yellow)}
-  footer{text-align:center;color:var(--muted);font-size:13px;padding:0 16px 32px}
+  /* CTA band + footer */
+  .cta-band{margin:8px 0 0;padding:0 0 0}
+  .cta-inner{background:var(--yellow);border-radius:28px;padding:30px 34px;display:flex;justify-content:space-between;align-items:center;gap:20px;position:relative;overflow:hidden;margin-bottom:-60px;z-index:2;box-shadow:var(--shadow)}
+  .cta-inner::after{content:"🍕";position:absolute;right:-18px;bottom:-34px;font-size:140px;opacity:.16;transform:rotate(-18deg)}
+  .cta-inner h2{font-size:clamp(24px,3vw,32px);font-weight:800;letter-spacing:-.5px;line-height:1.1}
+  .cta-inner p{margin-top:6px;opacity:.8}
+  .cta-btns{display:flex;gap:10px;flex-wrap:wrap;position:relative;z-index:1}
+  .btn-white{background:#fff;color:var(--ink)}
+  .site-foot{background:var(--ink);color:#e9e4ee;padding:100px 0 0;position:relative}
+  .foot-grid{display:grid;grid-template-columns:1.5fr 1fr 1.2fr 1fr;gap:36px;padding-bottom:40px}
+  .f-brand .logo{margin-bottom:14px;font-size:22px}
+  .f-brand p{color:#b9b3bf;font-size:14px;max-width:340px}
+  .f-badges{display:flex;gap:10px;flex-wrap:wrap;margin-top:18px}
+  .f-badge{display:inline-flex;align-items:center;gap:8px;background:var(--ink2);border-radius:12px;padding:8px 12px;font-size:13px;font-weight:600}
+  .f-badge b{color:var(--yellow)}
+  .site-foot h4{font-size:12px;letter-spacing:1.5px;text-transform:uppercase;color:var(--yellow);margin-bottom:14px}
+  .f-list{list-style:none;display:grid;gap:9px;font-size:14px}
+  .f-list a{color:#e9e4ee;opacity:.85}
+  .f-list a:hover{opacity:1;color:var(--yellow)}
+  .f-addr{font-size:14px;color:#e9e4ee;line-height:1.6}
+  .f-link{display:inline-flex;align-items:center;gap:6px;margin-top:8px;font-weight:700;font-size:14px;color:var(--yellow)}
+  .hours{width:100%;border-collapse:collapse;font-size:13.5px;margin-top:4px}
+  .hours td{padding:5px 0;border-bottom:1px solid rgba(255,255,255,.07);color:#cfc9d3}
+  .hours td:last-child{text-align:right;white-space:nowrap}
+  .hours tr.today td{color:#fff;font-weight:700}
+  .hours tr.today td:first-child::after{content:" · today";color:var(--yellow);font-weight:600}
+  .f-apps{display:flex;gap:8px;flex-wrap:wrap;margin-top:6px}
+  .f-apps a{background:var(--ink2);border-radius:10px;padding:8px 12px;font-size:13px;font-weight:700}
+  .f-apps a:hover{background:var(--yellow);color:var(--ink)}
+  .foot-bottom{border-top:1px solid rgba(255,255,255,.08);padding:18px 16px 22px;display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;font-size:13px;color:#a7a1ad}
+  .foot-bottom a:hover{color:var(--yellow)}
+  .reviews{margin-top:0;margin-bottom:56px}
 
   /* Sheets (size picker; basket on small screens) */
   .scrim{position:fixed;inset:0;background:rgba(42,39,44,.5);opacity:0;pointer-events:none;transition:.25s;z-index:90}
@@ -214,15 +271,26 @@
     .store-logo{width:88px;height:88px;font-size:38px;margin-top:-64px}
     .store-cta{flex-direction:row;flex-wrap:wrap;min-width:0}
     .store-cta .btn{flex:1}
-    .info{grid-template-columns:1fr}
+    .hero-grid{grid-template-columns:1fr;gap:26px}
+    .stage{order:-1}
+    .foot-grid{grid-template-columns:1fr 1fr}
+    .f-brand{grid-column:1/-1}
+    .cta-inner{flex-direction:column;align-items:flex-start}
   }
   @media (max-width:760px){
     .search{display:none}
     .appbar{justify-content:space-between}
     .ab-btn.y{display:none}
-    .cover{height:170px}
-    .cover .food{font-size:58px;right:4%}
-    .store{margin-top:-60px}
+    .hero{padding:18px 0 96px}
+    .hero h1{font-size:38px;margin:14px 0 10px}
+    .hero .lede{font-size:15px}
+    .hero-stats{gap:18px;margin-top:22px}
+    .hero-stats b{font-size:18px}
+    .stage{border-radius:22px;aspect-ratio:1/1}
+    .step-pill{font-size:13px}
+    .f-visit{grid-column:1/-1;order:3}
+    .cta-inner{padding:26px 22px}
+    .store{margin-top:-64px}
     .grid{grid-template-columns:1fr}
     .slide{flex-basis:88%}
     .slide q{font-size:16px}
@@ -255,7 +323,33 @@
   </div>
 </header>
 
-<div id="top" class="cover" aria-hidden="true"><div class="food"><span>🥙</span><span>🍕</span><span>🍟</span></div></div>
+<section class="hero" id="top">
+  <div class="wrap hero-grid">
+    <div class="hero-copy">
+      <span class="eyebrow"><i></i>Fresh dough every day · Canning Vale</span>
+      <h1>Made fresh.<br><span>Baked hot.</span></h1>
+      <p class="lede">Homemade tomato sauce, real mozzarella &amp; Edam and your favourite toppings, baked to order alongside our Turkish kebabs, pide and gözleme.</p>
+      <div class="hero-cta">
+        <a class="btn btn-y" href="#menu">Order now →</a>
+        <a class="btn btn-ghost" href="#pizza">See our pizzas</a>
+      </div>
+      <div class="hero-stats">
+        <div><b>4.3★</b><small>64 Google reviews</small></div>
+        <div><b>100% Halal</b><small>WA Halal Authority</small></div>
+        <div><b>7 days</b><small>10:30am – 9pm</small></div>
+      </div>
+    </div>
+    <div class="stage">
+      <canvas id="pizzaCanvas" role="img" aria-label="Animation of a pizza being made: dough, tomato sauce, cheese and toppings, then baked in the oven"></canvas>
+      <div class="progress"><i id="prog"></i></div>
+      <span class="stage-tag"><i></i>From our kitchen</span>
+      <div class="stage-ui">
+        <div class="step-pill"><b id="stepNum">1</b><span id="stepLabel">The dough</span></div>
+        <button class="play" id="motionBtn" aria-label="Pause animation">❚❚</button>
+      </div>
+    </div>
+  </div>
+</section>
 
 <main class="wrap">
   <!-- Store card -->
@@ -263,7 +357,7 @@
     <div class="store-card">
       <div class="store-logo">N</div>
       <div>
-        <h1>Noor's Kebab &amp; Pizza House</h1>
+        <h2 class="store-name">Noor's Kebab &amp; Pizza House</h2>
         <p class="cuisine">Turkish · Kebabs · Pide · Gözleme · Pizza</p>
         <div class="chips">
           <span class="chip" id="openChip"><i></i><span id="openText">Open 7 days</span></span>
@@ -280,25 +374,6 @@
     </div>
     <label class="msearch">🔍<input id="q2" placeholder="Search kebabs, pide, pizza…" aria-label="Search the menu"></label>
   </div>
-
-  <!-- Reviews slider -->
-  <section class="reviews" id="reviews" aria-roledescription="carousel" aria-label="Customer reviews">
-    <div class="rv-head">
-      <h2>What our customers say</h2>
-      <div class="rv-score"><span class="big">4.3</span><span><span class="stars">★★★★☆</span><small>64 Google reviews</small></span></div>
-    </div>
-    <div class="slider">
-      <div class="track" id="track"></div>
-    </div>
-    <div class="rv-foot">
-      <div class="dots" id="dots"></div>
-      <div class="arrows">
-        <a id="allReviews" target="_blank" rel="noopener">Read all on Google</a>
-        <button onclick="slideBy(-1)" aria-label="Previous review">←</button>
-        <button onclick="slideBy(1)" aria-label="Next review">→</button>
-      </div>
-    </div>
-  </section>
 
   <!-- Shop -->
   <div class="shop" id="menu">
@@ -337,14 +412,79 @@
     </aside>
   </div>
 
-  <div class="info" id="info">
-    <div class="tile"><div class="ic">📍</div><div><h4>Shop 8/395 Warton Rd</h4><p>Canning Vale WA 6155 · Amherst Commercial Centre</p><a class="lnk" id="dir" target="_blank" rel="noopener">Get directions</a></div></div>
-    <div class="tile"><div class="ic">⏰</div><div><h4>Open 7 days</h4><p>10:30am – 9pm · Dine in or take away</p><a class="lnk" href="tel:0893104036">Call (08) 9310 4036</a></div></div>
-    <div class="tile"><div class="ic">🛵</div><div><h4>Want delivery?</h4><p>Find us on the delivery apps.</p><a class="lnk" id="uber" target="_blank" rel="noopener">Uber Eats</a> &nbsp; <a class="lnk" id="dd" target="_blank" rel="noopener">DoorDash</a></div></div>
-  </div>
+  <!-- Reviews slider -->
+  <section class="reviews" id="reviews" aria-roledescription="carousel" aria-label="Customer reviews">
+    <div class="rv-head">
+      <h2>What our customers say</h2>
+      <div class="rv-score"><span class="big">4.3</span><span><span class="stars">★★★★☆</span><small>64 Google reviews</small></span></div>
+    </div>
+    <div class="slider">
+      <div class="track" id="track"></div>
+    </div>
+    <div class="rv-foot">
+      <div class="dots" id="dots"></div>
+      <div class="arrows">
+        <a id="allReviews" target="_blank" rel="noopener">Read all on Google</a>
+        <button onclick="slideBy(-1)" aria-label="Previous review">←</button>
+        <button onclick="slideBy(1)" aria-label="Next review">→</button>
+      </div>
+    </div>
+  </section>
+
 </main>
 
-<footer>© <span id="yr"></span> Noor's Kebab &amp; Pizza House · Halal certified by the WA Halal Authority</footer>
+<!-- CTA band -->
+<section class="wrap cta-band">
+  <div class="cta-inner">
+    <div>
+      <h2>Hungry? Your order is minutes away.</h2>
+      <p>Order online for pick up, or give us a call. Pay in store when you collect.</p>
+    </div>
+    <div class="cta-btns">
+      <a class="btn btn-ink" href="#menu">Order online</a>
+      <a class="btn btn-white" href="tel:0893104036">📞 (08) 9310 4036</a>
+    </div>
+  </div>
+</section>
+
+<!-- Footer -->
+<footer class="site-foot">
+  <div class="wrap foot-grid">
+    <div class="f-brand">
+      <a href="#top" class="logo"><span class="mark">N</span>Noor's Kebab &amp; Pizza House</a>
+      <p>Turkish kebabs, meat boxes, pide, gözleme and pizza, made fresh to order in Canning Vale. Halal certified and open 7 days.</p>
+      <div class="f-badges">
+        <span class="f-badge" id="fHalal"></span>
+        <span class="f-badge"><b>★ 4.3</b> 64 Google reviews</span>
+      </div>
+    </div>
+    <div>
+      <h4>Menu</h4>
+      <ul class="f-list" id="fMenu"></ul>
+    </div>
+    <div class="f-visit">
+      <h4>Visit us</h4>
+      <p class="f-addr">Shop 8/395 Warton Rd<br>Canning Vale WA 6155<br>Amherst Commercial Centre</p>
+      <a class="f-link" id="dir" target="_blank" rel="noopener">Get directions →</a>
+      <h4 style="margin-top:22px">Opening hours</h4>
+      <table class="hours" id="hours"></table>
+    </div>
+    <div>
+      <h4>Order</h4>
+      <ul class="f-list">
+        <li><a href="#menu">Order online for pick up</a></li>
+        <li><a href="tel:0893104036">Call (08) 9310 4036</a></li>
+        <li><a href="#reviews">Customer reviews</a></li>
+      </ul>
+      <h4 style="margin-top:22px">Delivery</h4>
+      <div class="f-apps"><a id="uber" target="_blank" rel="noopener">Uber Eats</a><a id="dd" target="_blank" rel="noopener">DoorDash</a></div>
+    </div>
+  </div>
+  <div class="wrap foot-bottom">
+    <span>© <span id="yr"></span> Noor's Kebab &amp; Pizza House · Halal certified by the WA Halal Authority</span>
+    <a href="#top">Back to top ↑</a>
+  </div>
+</footer>
 
 <!-- Mobile tab bar -->
 <nav class="tabbar" aria-label="App navigation">
@@ -373,12 +513,40 @@
 
 <script src="shared/menu-data.js"></script>
 <script src="shared/order.js"></script>
+<script src="shared/pizza-motion.js"></script>
 <script>
   const $ = id => document.getElementById(id);
   $("yr").textContent = new Date().getFullYear();
   $("halalChip").innerHTML = halalSVG(22) + "Halal";
   ["dir","dirTop","allReviews"].forEach(i => $(i).href = SHOP.maps);
   $("uber").href = SHOP.uber; $("dd").href = SHOP.doordash;
+
+  /* ---------- Hero pizza motion ---------- */
+  (function(){
+    const btn = $("motionBtn"), prog = $("prog"), lbl = $("stepLabel"), num = $("stepNum");
+    const m = PizzaMotion.mount($("pizzaCanvas"), {
+      onStep(i, label){ num.textContent = i + 1; lbl.style.opacity = 0; setTimeout(() => { lbl.textContent = label; lbl.style.opacity = 1; }, 180); },
+      onTime(t, T){ prog.style.width = (t / T * 100).toFixed(2) + "%"; }
+    });
+    function sync(){ const p = m.playing; btn.textContent = p ? "❚❚" : "▶"; btn.setAttribute("aria-label", p ? "Pause animation" : "Play animation"); }
+    btn.onclick = () => { m.toggle(); sync(); };
+    /* ?snap = still frame of the finished pizza, used for preview screenshots */
+    if (/[?&]snap(&|$)/.test(location.search)) {
+      document.documentElement.classList.add("snap");
+      m.pause(); m.seek(10.4); prog.style.width = "80%"; sync(); num.textContent = 6; lbl.textContent = PizzaMotion.STEPS[5][1];
+    }
+    sync();
+  })();
+
+  /* ---------- Footer ---------- */
+  $("fHalal").innerHTML = halalSVG(22) + "Halal certified";
+  $("fMenu").innerHTML = MENU.map(c => `<li><a href="#${c.id}">${c.cat}</a></li>`).join("");
+  (function(){
+    const days = ["Monday","Tuesday","Wednesday","Thursday","Friday","Saturday","Sunday"];
+    let today = -1;
+    try{ const wd = new Intl.DateTimeFormat("en-AU",{timeZone:"Australia/Perth",weekday:"long"}).format(new Date()); today = days.indexOf(wd); }catch(e){}
+    $("hours").innerHTML = days.map((d,i) => `<tr class="${i===today?'today':''}"><td>${d}</td><td>10:30am – 9pm</td></tr>`).join("");
+  })();
 
   /* Open / closed status (Perth time, 10:30–21:00 every day) */
   (function(){
