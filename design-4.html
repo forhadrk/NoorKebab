@@ -48,8 +48,16 @@
   .hero{position:relative;overflow:hidden;color:#fff;padding:44px 0 128px;
         background:radial-gradient(900px 520px at 78% 30%,rgba(252,218,37,.16),transparent 60%),
                    radial-gradient(700px 500px at 10% 100%,rgba(255,150,60,.12),transparent 60%),#1E1C20}
-  .hero::before{content:"";position:absolute;inset:0;opacity:.05;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='56' height='56' viewBox='0 0 56 56'%3E%3Cg fill='none' stroke='%23FCDA25' stroke-width='2'%3E%3Cpath d='M28 3 L53 28 L28 53 L3 28 Z'/%3E%3Cpath d='M28 15 L41 28 L28 41 L15 28 Z'/%3E%3C/g%3E%3C/svg%3E");background-size:56px 56px}
-  .hero-grid{position:relative;display:grid;grid-template-columns:.92fr 1.08fr;gap:44px;align-items:center}
+  /* Kitchen backdrop (inline SVG), softly blurred and darkened so the text stays readable */
+  .hero-bg{position:absolute;inset:-24px;z-index:0}
+  .hero-bg svg{width:100%;height:100%;display:block;filter:blur(3.5px) saturate(1.15) brightness(1.15);transform:scale(1.04);animation:kDrift 24s ease-in-out infinite alternate}
+  @keyframes kDrift{to{transform:scale(1.1) translateX(-1.5%)}}
+  .hero-bg::after{content:"";position:absolute;inset:0;background:
+     linear-gradient(90deg,rgba(24,21,25,.86) 0%,rgba(24,21,25,.6) 40%,rgba(24,21,25,.18) 100%),
+     linear-gradient(180deg,rgba(24,21,25,.25) 0%,rgba(24,21,25,0) 30%,rgba(24,21,25,.7) 100%)}
+  @media (prefers-reduced-motion:reduce){.hero-bg svg{animation:none}}
+  .hero::before{content:"";position:absolute;inset:0;z-index:1;opacity:.04;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='56' height='56' viewBox='0 0 56 56'%3E%3Cg fill='none' stroke='%23FCDA25' stroke-width='2'%3E%3Cpath d='M28 3 L53 28 L28 53 L3 28 Z'/%3E%3Cpath d='M28 15 L41 28 L28 41 L15 28 Z'/%3E%3C/g%3E%3C/svg%3E");background-size:56px 56px}
+  .hero-grid{position:relative;z-index:2;display:grid;grid-template-columns:.92fr 1.08fr;gap:44px;align-items:center}
   .eyebrow{display:inline-flex;align-items:center;gap:8px;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.14);border-radius:999px;padding:6px 14px;font-size:13px;font-weight:600;color:#f3eee4}
   .eyebrow i{width:8px;height:8px;border-radius:50%;background:var(--yellow);box-shadow:0 0 12px var(--yellow)}
   .hero h1{font-size:clamp(40px,5.6vw,72px);line-height:1.02;font-weight:800;letter-spacing:-1.5px;margin:18px 0 16px}
@@ -130,19 +138,27 @@
   .arrows a{font-size:13px;color:#c9c3cf;margin-right:8px;text-decoration:underline;text-underline-offset:3px}
 
   /* ---------- 3-column shop layout ---------- */
-  .shop{display:grid;grid-template-columns:200px minmax(0,1fr) 340px;gap:24px;align-items:start;margin-top:28px;padding-bottom:48px}
-  .shop > *{min-width:0}
-  .cats{position:sticky;top:84px;display:flex;flex-direction:column;gap:2px}
-  .cats .lbl{font-size:12px;font-weight:700;letter-spacing:1px;text-transform:uppercase;color:var(--muted);padding:0 12px 8px}
-  .cats a{display:flex;align-items:center;gap:10px;padding:10px 12px;border-radius:12px;font-weight:600;font-size:14px;color:var(--muted)}
-  .cats a span{font-size:18px}
-  .cats a.on{background:var(--card);color:var(--ink);box-shadow:var(--shadow)}
+  .shop{margin-top:30px;padding-bottom:48px}
+  .menu-head{display:flex;justify-content:space-between;align-items:flex-end;gap:12px;flex-wrap:wrap}
+  .menu-head h2{font-size:clamp(24px,3vw,30px);font-weight:800;letter-spacing:-.5px}
+  .menu-head span{color:var(--muted);font-size:14px}
+  /* Category chips: sticky under the app bar, wrap to at most 2 lines (scroll sideways if more) */
+  .catbar{position:sticky;top:64px;z-index:30;background:var(--bg);padding:12px 0;margin-bottom:10px;overflow-x:auto;scrollbar-width:none}
+  .catbar::-webkit-scrollbar{display:none}
+  .cat-inner{display:flex;flex-wrap:wrap;gap:8px}
+  .catbar button{display:inline-flex;align-items:center;gap:7px;padding:9px 15px;border-radius:999px;background:var(--card);box-shadow:var(--shadow);font-weight:700;font-size:14px;white-space:nowrap;transition:background .15s,color .15s}
+  .catbar button:hover{background:var(--soft)}
+  .catbar button small{font-size:11.5px;font-weight:700;background:var(--bg);border-radius:999px;padding:1px 7px;color:var(--muted)}
+  .catbar button.on{background:var(--ink);color:var(--yellow)}
+  .catbar button.on small{background:rgba(255,255,255,.12);color:#fff}
 
   .sec{margin-bottom:34px;scroll-margin-top:90px}
   .sec-h{display:flex;align-items:baseline;justify-content:space-between;gap:10px;margin-bottom:14px}
   .sec-h h3{font-size:22px;font-weight:800}
   .sec-h span{color:var(--muted);font-size:13px}
-  .grid{display:grid;grid-template-columns:repeat(2,1fr);gap:14px}
+  .grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+  .sec{animation:secIn .3s ease-out}
+  @keyframes secIn{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
   .item{background:var(--card);border-radius:var(--r);box-shadow:var(--shadow);display:grid;grid-template-columns:1fr 96px;gap:12px;padding:14px;align-items:center;cursor:pointer;transition:transform .15s,box-shadow .15s;text-align:left}
   .item:hover{transform:translateY(-2px);box-shadow:0 1px 2px rgba(42,39,44,.06),0 16px 30px -14px rgba(42,39,44,.28)}
   .item h4{font-size:15.5px;font-weight:700;line-height:1.25}
@@ -158,10 +174,16 @@
   .nores{background:var(--card);border-radius:var(--r);padding:30px;text-align:center;color:var(--muted)}
 
   /* Basket panel */
-  .basket{position:sticky;top:84px;background:var(--card);border-radius:24px;box-shadow:var(--shadow);display:flex;flex-direction:column;max-height:calc(100vh - 104px)}
-  .bk-h{padding:18px 20px 10px;display:flex;justify-content:space-between;align-items:center}
+  /* Basket: drawer that slides in from the right */
+  .basket{position:fixed;top:0;right:0;bottom:0;width:min(420px,100%);z-index:100;background:var(--card);border-radius:24px 0 0 24px;box-shadow:-24px 0 60px -20px rgba(0,0,0,.35);display:flex;flex-direction:column;transform:translateX(105%);transition:transform .32s cubic-bezier(.2,.7,.2,1);visibility:hidden}
+  .basket.on{transform:none;visibility:visible}
+  .bk-h{padding:22px 20px 12px;display:flex;justify-content:space-between;align-items:center}
   .bk-h h3{font-size:20px;font-weight:800}
-  .bk-h .x{display:none;width:38px;height:38px;border-radius:12px;background:var(--bg)}
+  .bk-h .x{display:grid;place-items:center;width:40px;height:40px;border-radius:12px;background:var(--bg);font-size:16px}
+  .bk-h .x:hover{background:var(--soft)}
+  .ab-btn.y.bump{animation:bump .45s}
+  @keyframes bump{30%{transform:scale(1.12)}60%{transform:scale(.96)}}
+  body.lock{overflow:hidden}
   .pickup{margin:0 20px;background:var(--bg);border-radius:14px;padding:10px 12px;font-size:13px;display:flex;gap:8px;align-items:center}
   .bk-b{padding:6px 20px;overflow-y:auto;flex:1}
   .ln{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:12px 0;border-bottom:1px solid var(--line);font-size:14px}
@@ -252,21 +274,10 @@
 
   /* ---------- Responsive ---------- */
   @media (max-width:1100px){
-    .shop{grid-template-columns:minmax(0,1fr) 330px}
-    .cats{display:none}
-    .catbar{display:flex !important}
+    .grid{grid-template-columns:repeat(2,1fr)}
   }
-  .catbar{display:none;gap:8px;overflow-x:auto;scrollbar-width:none;position:sticky;top:64px;z-index:30;background:var(--bg);padding:10px 0;margin-bottom:6px}
-  .catbar::-webkit-scrollbar{display:none}
-  .catbar a{flex:0 0 auto;padding:9px 14px;border-radius:999px;background:var(--card);box-shadow:var(--shadow);font-weight:600;font-size:14px;white-space:nowrap}
-  .catbar a.on{background:var(--ink);color:var(--yellow)}
 
   @media (max-width:860px){
-    .shop{grid-template-columns:minmax(0,1fr)}
-    /* basket becomes full sheet */
-    .basket{position:fixed;left:0;right:0;bottom:0;top:auto;z-index:100;border-radius:28px 28px 0 0;max-height:92vh;transform:translateY(105%);transition:transform .3s}
-    .basket.on{transform:none}
-    .bk-h .x{display:grid;place-items:center}
     .store-card{grid-template-columns:1fr;gap:14px;padding:20px}
     .store-logo{width:88px;height:88px;font-size:38px;margin-top:-64px}
     .store-cta{flex-direction:row;flex-wrap:wrap;min-width:0}
@@ -282,6 +293,7 @@
     .appbar{justify-content:space-between}
     .ab-btn.y{display:none}
     .hero{padding:18px 0 96px}
+    .hero-bg::after{background:linear-gradient(180deg,rgba(24,21,25,.25),rgba(24,21,25,.8) 52%,rgba(24,21,25,.92))}
     .hero h1{font-size:38px;margin:14px 0 10px}
     .hero .lede{font-size:15px}
     .hero-stats{gap:18px;margin-top:22px}
@@ -292,6 +304,9 @@
     .cta-inner{padding:26px 22px}
     .store{margin-top:-64px}
     .grid{grid-template-columns:1fr}
+    .catbar{margin:0 -16px 8px;padding:10px 16px}
+    .catbar button{font-size:13px;padding:8px 12px}
+    .basket{border-radius:0}
     .slide{flex-basis:88%}
     .slide q{font-size:16px}
     .reviews{padding:22px 18px 16px;border-radius:24px}
@@ -324,6 +339,67 @@
 </header>
 
 <section class="hero" id="top">
+  <div class="hero-bg" aria-hidden="true">
+    <svg viewBox="0 0 1600 900" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg">
+      <defs>
+        <pattern id="kTiles" width="80" height="40" patternUnits="userSpaceOnUse">
+          <rect width="80" height="40" fill="#4a3a30"/>
+          <rect x="2" y="2" width="76" height="16" rx="3" fill="#6b5446"/>
+          <rect x="-38" y="22" width="76" height="16" rx="3" fill="#634d40"/>
+          <rect x="42" y="22" width="76" height="16" rx="3" fill="#634d40"/>
+        </pattern>
+        <pattern id="kBricks" width="60" height="30" patternUnits="userSpaceOnUse">
+          <rect width="60" height="30" fill="#3b2219"/>
+          <rect x="2" y="2" width="56" height="12" rx="2" fill="#8a4530"/>
+          <rect x="-28" y="17" width="56" height="12" rx="2" fill="#7a3b28"/>
+          <rect x="32" y="17" width="56" height="12" rx="2" fill="#7a3b28"/>
+        </pattern>
+        <radialGradient id="kFire" cx="50%" cy="85%" r="70%">
+          <stop offset="0" stop-color="#fff2b0"/><stop offset=".35" stop-color="#ffb347"/><stop offset=".7" stop-color="#e2531c"/><stop offset="1" stop-color="#2a0e06"/>
+        </radialGradient>
+        <radialGradient id="kGlow"><stop offset="0" stop-color="#ffb347" stop-opacity=".75"/><stop offset="1" stop-color="#ffb347" stop-opacity="0"/></radialGradient>
+        <radialGradient id="kLamp"><stop offset="0" stop-color="#ffe7a3" stop-opacity=".95"/><stop offset=".4" stop-color="#ffcf6b" stop-opacity=".35"/><stop offset="1" stop-color="#ffcf6b" stop-opacity="0"/></radialGradient>
+        <linearGradient id="kWood" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#8b5a35"/><stop offset="1" stop-color="#4a2c18"/></linearGradient>
+      </defs>
+      <rect width="1600" height="900" fill="url(#kTiles)"/>
+      <!-- shelves with jars -->
+      <g>
+        <rect x="70" y="250" width="420" height="16" rx="3" fill="url(#kWood)"/>
+        <rect x="70" y="420" width="420" height="16" rx="3" fill="url(#kWood)"/>
+        <g fill="#c98a4a"><rect x="100" y="180" width="54" height="70" rx="10"/><rect x="170" y="200" width="44" height="50" rx="8" fill="#d9b56a"/><rect x="232" y="170" width="60" height="80" rx="10" fill="#9c4d2e"/><rect x="310" y="195" width="48" height="55" rx="9" fill="#e0c48a"/><rect x="380" y="185" width="56" height="65" rx="10" fill="#7d8f4a"/></g>
+        <g fill="#e6dccb"><circle cx="130" cy="380" r="38"/><circle cx="215" cy="372" r="46" fill="#cfc2ac"/><rect x="290" y="340" width="70" height="80" rx="8" fill="#b9573a"/><rect x="380" y="360" width="80" height="60" rx="8" fill="#d8a65a"/></g>
+      </g>
+      <!-- hanging utensils -->
+      <g stroke="#2a1d16" stroke-width="6" fill="none" stroke-linecap="round">
+        <path d="M600 120 H900"/>
+        <path d="M640 120 v120"/><circle cx="640" cy="262" r="22" fill="#2a1d16"/>
+        <path d="M700 120 v150"/><path d="M688 270 h24 v40 h-24 z" fill="#2a1d16"/>
+        <path d="M760 120 v110"/><ellipse cx="760" cy="255" rx="30" ry="26" fill="#2a1d16"/>
+        <path d="M830 120 v140"/><path d="M816 260 l14 50 l14 -50" />
+      </g>
+      <!-- brick pizza oven -->
+      <g>
+        <path d="M980 900 V520 Q980 260 1270 260 Q1560 260 1560 520 V900 Z" fill="url(#kBricks)"/>
+        <path d="M980 520 Q980 260 1270 260 Q1560 260 1560 520" fill="none" stroke="#2a150e" stroke-width="18"/>
+        <ellipse cx="1270" cy="640" rx="380" ry="260" fill="url(#kGlow)"/>
+        <path d="M1110 760 V640 Q1110 520 1270 520 Q1430 520 1430 640 V760 Z" fill="url(#kFire)"/>
+        <path d="M1110 640 Q1110 520 1270 520 Q1430 520 1430 640" fill="none" stroke="#f2c38a" stroke-width="10" opacity=".55"/>
+        <g fill="#ffd36b" opacity=".9"><path d="M1200 760 q20 -70 40 -20 q15 -60 35 -10 q20 -50 40 30 z"/></g>
+      </g>
+      <!-- pendant lamps -->
+      <g>
+        <path d="M560 0 V150 M1000 0 V110" stroke="#1d1612" stroke-width="4"/>
+        <circle cx="560" cy="190" r="220" fill="url(#kLamp)"/>
+        <circle cx="1000" cy="150" r="190" fill="url(#kLamp)"/>
+        <path d="M520 150 h80 l20 40 h-120 z" fill="#1d1612"/><ellipse cx="560" cy="192" rx="44" ry="8" fill="#fff1c2"/>
+        <path d="M965 110 h70 l18 36 h-106 z" fill="#1d1612"/><ellipse cx="1000" cy="148" rx="38" ry="7" fill="#fff1c2"/>
+      </g>
+      <!-- counter -->
+      <rect y="760" width="1600" height="140" fill="url(#kWood)"/>
+      <rect y="760" width="1600" height="14" fill="#a06b42"/>
+      <g fill="#e9d7b8" opacity=".9"><ellipse cx="300" cy="790" rx="120" ry="14"/><circle cx="560" cy="770" r="34" fill="#c7452f"/><circle cx="610" cy="780" r="22" fill="#d24a33"/><path d="M700 775 q40 -60 80 0 z" fill="#5e8f3a"/></g>
+    </svg>
+  </div>
   <div class="wrap hero-grid">
     <div class="hero-copy">
       <span class="eyebrow"><i></i>Fresh dough every day · Canning Vale</span>
@@ -376,15 +452,13 @@
   </div>
 
   <!-- Shop -->
-  <div class="shop" id="menu">
-    <nav class="cats" id="cats" aria-label="Menu categories"></nav>
+  <section class="shop" id="menu">
+    <div class="menu-head"><h2>Our menu</h2><span id="menuInfo"></span></div>
+    <nav class="catbar" id="catbar" aria-label="Menu categories"><div class="cat-inner" id="catInner" role="tablist"></div></nav>
+    <div id="sections"></div>
+  </section>
 
-    <div>
-      <nav class="catbar" id="catbar" aria-label="Menu categories"></nav>
-      <div id="sections"></div>
-    </div>
-
-    <aside class="basket" id="basket" aria-label="Your basket">
+    <aside class="basket" id="basket" aria-label="Your basket" role="dialog">
       <div class="bk-h"><h3 id="bkTitle">Your basket</h3><button class="x" onclick="closeAll()" aria-label="Close">✕</button></div>
       <div class="pickup" id="pickupNote">🛍️ Pick up · Shop 8/395 Warton Rd · pay in store</div>
       <div class="bk-b">
@@ -410,7 +484,6 @@
         <button class="primary" id="doneBtn" style="display:none" onclick="finish()">Start a new order</button>
       </div>
     </aside>
-  </div>
 
   <!-- Reviews slider -->
   <section class="reviews" id="reviews" aria-roledescription="carousel" aria-label="Customer reviews">
@@ -605,11 +678,22 @@
   addEventListener("resize", () => { rvIndex = Math.min(rvIndex, pages()-1); drawDots(); });
   drawDots(); restartAuto();
 
-  /* ---------- Menu ---------- */
+  /* ---------- Menu: category chips filter the list ("All" shows everything) ---------- */
   const ALL = MENU.flatMap((c,ci) => c.items.map(it => ({...it, ci, icon:c.icon})));
-  const catLinks = MENU.map(c => `<a href="#${c.id}" data-id="${c.id}"><span>${c.icon}</span>${c.cat}</a>`).join("");
-  $("cats").innerHTML = `<span class="lbl">Menu</span>` + catLinks;
-  $("catbar").innerHTML = MENU.map(c => `<a href="#${c.id}" data-id="${c.id}">${c.icon} ${c.cat}</a>`).join("");
+  let cat = "all";
+  $("catInner").innerHTML =
+    `<button data-cat="all" role="tab">All <small>${ALL.length}</small></button>` +
+    MENU.map(c => `<button data-cat="${c.id}" role="tab">${c.icon} ${c.cat} <small>${c.items.length}</small></button>`).join("");
+
+  /* Keep the chips to 2 lines: if they need more, make the row wider and let it scroll sideways */
+  function fitCats(){
+    const inner = $("catInner"), chips = [...inner.children];
+    inner.style.width = "";
+    if(new Set(chips.map(b => b.offsetTop)).size <= 2) return;
+    const sum = chips.reduce((t,b) => t + b.offsetWidth + 8, 0), widest = Math.max(...chips.map(b => b.offsetWidth));
+    inner.style.width = Math.ceil(sum / 2 + widest) + "px";
+  }
+  addEventListener("resize", fitCats); document.fonts && document.fonts.ready.then(fitCats); fitCats();
 
   function itemCard(it){
     const i = ALL.findIndex(a => a.n === it.n && a.ci === it.ci), multi = sizesOf(it).length > 1;
@@ -623,38 +707,51 @@
       <div class="thumb">${it.icon}<span class="add">+</span></div>
     </button>`;
   }
+  function section(c){
+    return `<div class="sec" id="sec-${c.id}">
+      <div class="sec-h"><h3>${c.icon} ${c.cat}</h3>${c.note ? `<span>${c.note}</span>` : ""}</div>
+      <div class="grid">${c.items.map(it => itemCard({...it, ci:MENU.indexOf(c), icon:c.icon})).join("")}</div>
+      ${c.extras ? `<p class="extras">${EXTRAS}</p>` : ""}
+    </div>`;
+  }
   function drawMenu(){
     const q = ($("q").value || $("q2").value).trim().toLowerCase();
+    document.querySelectorAll("#catInner [data-cat]").forEach(b => {
+      const on = !q && b.dataset.cat === cat; b.classList.toggle("on", on); b.setAttribute("aria-selected", on);
+    });
     if(q){
       const hits = ALL.filter(it => (it.n + " " + (it.d||"") + " " + MENU[it.ci].cat).toLowerCase().includes(q));
-      $("sections").innerHTML = `<div class="sec"><div class="sec-h"><h3>Results for “${escHTML(q)}”</h3><span>${hits.length} items</span></div>
+      $("menuInfo").textContent = `${hits.length} result${hits.length === 1 ? "" : "s"}`;
+      $("sections").innerHTML = `<div class="sec"><div class="sec-h"><h3>Results for “${escHTML(q)}”</h3></div>
         ${hits.length ? `<div class="grid">${hits.map(itemCard).join("")}</div>` : `<div class="nores">No dishes match “${escHTML(q)}”. Try “kebab”, “pide” or “chips”.</div>`}</div>`;
       return;
     }
-    $("sections").innerHTML = MENU.map(c => `
-      <div class="sec" id="${c.id}">
-        <div class="sec-h"><h3>${c.icon} ${c.cat}</h3>${c.note ? `<span>${c.note}</span>` : ""}</div>
-        <div class="grid">${c.items.map(it => itemCard({...it, ci:MENU.indexOf(c), icon:c.icon}) ).join("")}</div>
-        ${c.extras ? `<p class="extras">${EXTRAS}</p>` : ""}
-      </div>`).join("");
-    observeSections();
+    const shown = cat === "all" ? MENU : MENU.filter(c => c.id === cat);
+    $("menuInfo").textContent = cat === "all" ? `All ${ALL.length} dishes` : `${shown[0].items.length} dishes in ${shown[0].cat}`;
+    $("sections").innerHTML = shown.map(section).join("");
   }
+  function selectCat(id, scroll){
+    cat = MENU.some(c => c.id === id) ? id : "all";
+    $("q").value = $("q2").value = "";
+    drawMenu();
+    const chip = $("catInner").querySelector(".on");
+    chip && $("catbar").scrollTo({left: chip.offsetLeft - 16, behavior:"smooth"});
+    // Bring the top of the menu into view if we're below it (or coming from elsewhere on the page)
+    const y = $("menu").getBoundingClientRect().top + scrollY - 70;
+    if(scroll || scrollY > y) scrollTo({top:y, behavior:"smooth"});
+  }
+  $("catInner").onclick = e => { const b = e.target.closest("[data-cat]"); if(b) selectCat(b.dataset.cat); };
+  // Links like #pizza (hero, footer) open that category
+  document.addEventListener("click", e => {
+    const a = e.target.closest('a[href^="#"]'); if(!a) return;
+    const id = a.getAttribute("href").slice(1);
+    if(!MENU.some(c => c.id === id)) return;
+    e.preventDefault(); e.stopImmediatePropagation(); selectCat(id, true);
+  }, true);
   ["q","q2"].forEach(id => $(id).addEventListener("input", e => {
     const other = id === "q" ? "q2" : "q"; $(other).value = e.target.value; drawMenu();
     if(e.target.value) document.getElementById("menu").scrollIntoView({behavior:"smooth", block:"start"});
   }));
-
-  let spy;
-  function observeSections(){
-    spy && spy.disconnect();
-    spy = new IntersectionObserver(entries => entries.forEach(en => {
-      if(!en.isIntersecting) return;
-      document.querySelectorAll("[data-id]").forEach(a => a.classList.toggle("on", a.dataset.id === en.target.id));
-      const on = $("catbar").querySelector(".on");
-      if(on && getComputedStyle($("catbar")).display !== "none") $("catbar").scrollTo({left:on.offsetLeft - 16, behavior:"smooth"});
-    }), {rootMargin:"-35% 0px -60% 0px"});
-    MENU.forEach(c => { const el = $(c.id); el && spy.observe(el); });
-  }
   drawMenu();
 
   /* ---------- Size picker ---------- */
@@ -666,7 +763,7 @@
     pick = it; size = 0; qty = 1;
     $("pkName").textContent = it.n; $("pkThumb").textContent = it.icon;
     $("pkDesc").textContent = it.d || MENU[it.ci].note || "";
-    drawPicker(); $("picker").classList.add("on"); $("scrim").classList.add("on");
+    drawPicker(); $("picker").classList.add("on"); $("scrim").classList.add("on"); document.body.classList.add("lock");
   });
   function drawPicker(){
     const sizes = sizesOf(pick);
@@ -685,6 +782,7 @@
   Cart.onChange(({keys,count,total}) => {
     $("count").textContent = $("tcount").textContent = count;
     $("total").textContent = $("ttotal").textContent = money2(total);
+    bump();
     $("lines").innerHTML = keys.length ? keys.map((k,i) => `<div class="ln"><div><b>${escHTML(k)}</b><small>${money2(Cart.lines[k].price)} each</small></div>
       <div class="q"><button data-i="${i}" data-d="-1" aria-label="Remove one">−</button><span>${Cart.lines[k].qty}</span><button data-i="${i}" data-d="1" aria-label="Add one">+</button></div></div>`).join("")
       : `<div class="empty"><span class="e">🛍️</span>Your basket is empty.<br>Tap any dish to add it.</div>`;
@@ -693,12 +791,13 @@
   });
   $("lines").onclick = e => { const b = e.target.closest("[data-i]"); if(b) Cart.change(Cart.totals().keys[+b.dataset.i], +b.dataset.d); };
 
-  const small = () => matchMedia("(max-width:860px)").matches;
   function openBasket(){
-    if(small()){ $("basket").classList.add("on"); $("scrim").classList.add("on"); }
-    else $("basket").scrollIntoView({behavior:"smooth", block:"nearest"});
+    $("picker").classList.remove("on");
+    $("basket").classList.add("on"); $("scrim").classList.add("on"); document.body.classList.add("lock");
+    setTimeout(() => $("basket").querySelector(".x").focus({preventScroll:true}), 320);
   }
-  function closeAll(){ $("picker").classList.remove("on"); $("basket").classList.remove("on"); $("scrim").classList.remove("on"); }
+  function closeAll(){ $("picker").classList.remove("on"); $("basket").classList.remove("on"); $("scrim").classList.remove("on"); document.body.classList.remove("lock"); }
+  function bump(){ const b = document.querySelector(".ab-btn.y"); b.classList.remove("bump"); void b.offsetWidth; b.classList.add("bump"); }
   document.addEventListener("keydown", e => e.key === "Escape" && closeAll());
 
   async function send(){
@@ -726,7 +825,7 @@
   const tabs = [...document.querySelectorAll(".tabbar a")];
   addEventListener("scroll", () => {
     const menuTop = $("menu").getBoundingClientRect().top, rvTop = $("reviews").getBoundingClientRect().top;
-    const cur = menuTop < 200 ? 1 : rvTop < 300 ? 2 : 0;
+    const cur = rvTop < 300 ? 2 : menuTop < 200 ? 1 : 0;
     tabs.forEach((t,i) => t.classList.toggle("on", i === cur));
   }, {passive:true});
 </script>
