@@ -2,269 +2,371 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Noor's Kebab &amp; Pizza House | Design 4 – App Style</title>
-<meta name="description" content="Turkish kebabs, meat boxes, pide, gözleme and pizza in Canning Vale WA. Halal. Open 7 days 10:30am–9pm.">
+<meta name="description" content="Turkish kebabs, meat boxes, pide, gözleme and pizza in Canning Vale WA. Halal. Open 7 days 10:30am–9pm. Order online for pick up.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Rubik:wght@400;500;700;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <style>
   :root{
     --yellow:#FCDA25;
     --ink:#2A272C;
-    --bg:#F6F4EE;
-    --card:#ffffff;
-    --soft:#FFF4C2;
-    --muted:#7c7682;
-    --line:#ECE8DE;
-    --r:22px;
-    --shadow:0 10px 30px -14px rgba(42,39,44,.25);
+    --ink2:#3A3640;
+    --bg:#F4F2EC;
+    --card:#FFFFFF;
+    --soft:#FFF5C9;
+    --muted:#77717D;
+    --line:#E8E4DA;
+    --green:#1F9D55;
+    --r:20px;
+    --shadow:0 1px 2px rgba(42,39,44,.06),0 8px 24px -12px rgba(42,39,44,.18);
   }
   *{box-sizing:border-box;margin:0;padding:0}
   html{scroll-behavior:smooth}
-  body{font-family:Rubik,system-ui,sans-serif;background:var(--bg);color:var(--ink);line-height:1.45;overflow-x:hidden}
+  body{font-family:"Plus Jakarta Sans",system-ui,sans-serif;background:var(--bg);color:var(--ink);line-height:1.45;overflow-x:hidden}
   a{color:inherit;text-decoration:none}
   button{font:inherit;cursor:pointer;border:0;background:none;color:inherit}
-  input{font:inherit}
-  .wrap{max-width:1100px;margin:0 auto;padding:0 16px}
+  input{font:inherit;color:inherit}
+  .wrap{max-width:1240px;margin:0 auto;padding:0 16px}
 
-  /* Top / hero */
-  .top{background:var(--yellow);position:relative;overflow:hidden;border-radius:0 0 36px 36px;padding-bottom:36px}
-  .top::before{content:"";position:absolute;inset:0;opacity:.13;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='60' height='60' viewBox='0 0 60 60'%3E%3Cg fill='none' stroke='%232A272C' stroke-width='2'%3E%3Cpath d='M30 4 L56 30 L30 56 L4 30 Z'/%3E%3Ccircle cx='30' cy='30' r='8'/%3E%3C/g%3E%3C/svg%3E");background-size:60px 60px}
-  header{position:sticky;top:0;z-index:50;background:var(--yellow);transition:box-shadow .2s}
-  header.scrolled{box-shadow:0 6px 20px -10px rgba(42,39,44,.4)}
-  .bar{height:66px;display:flex;align-items:center;justify-content:space-between;gap:12px}
-  .brand{display:flex;align-items:center;gap:10px;font-weight:800;font-size:20px}
-  .brand .mono{width:40px;height:40px;border-radius:12px;background:var(--ink);color:var(--yellow);display:grid;place-items:center;font-size:20px;font-weight:800}
-  .brand small{display:block;font-size:11px;font-weight:500;opacity:.7;letter-spacing:.5px}
-  .bar-r{display:flex;gap:8px;align-items:center}
-  .icon-btn{width:44px;height:44px;border-radius:14px;background:rgba(255,255,255,.55);display:grid;place-items:center;font-size:18px;position:relative}
-  .icon-btn .badge{position:absolute;top:-4px;right:-4px;background:var(--ink);color:var(--yellow);font-size:11px;font-weight:700;min-width:20px;height:20px;border-radius:999px;display:grid;place-items:center;padding:0 5px}
-  .navlinks{display:flex;gap:6px}
-  .navlinks a{padding:10px 14px;border-radius:12px;font-weight:500}
-  .navlinks a:hover{background:rgba(255,255,255,.5)}
-  .hello{position:relative;display:grid;grid-template-columns:1.2fr .8fr;gap:24px;align-items:center;padding-top:20px}
-  .status{display:inline-flex;align-items:center;gap:8px;background:var(--ink);color:#fff;border-radius:999px;padding:6px 12px;font-size:13px}
-  .status i{width:8px;height:8px;border-radius:50%;background:#46e08b}
-  .hello h1{font-size:clamp(36px,6vw,64px);font-weight:800;line-height:1.02;letter-spacing:-1px;margin:14px 0 10px}
-  .hello p{font-size:17px;opacity:.8;max-width:460px}
-  .search{margin-top:22px;display:flex;align-items:center;gap:10px;background:#fff;border-radius:18px;padding:6px 6px 6px 18px;box-shadow:var(--shadow);max-width:520px}
-  .search input{flex:1;border:0;outline:0;padding:10px 0;background:transparent;min-width:0}
-  .search button{background:var(--ink);color:var(--yellow);padding:12px 18px;border-radius:14px;font-weight:700}
-  .hero-card{background:var(--ink);color:#fff;border-radius:28px;padding:24px;position:relative;box-shadow:0 30px 60px -30px rgba(42,39,44,.6)}
-  .hero-card small{color:var(--yellow);font-weight:700;letter-spacing:1px;text-transform:uppercase;font-size:12px}
-  .hero-card h3{font-size:28px;font-weight:800;margin:6px 0 4px;line-height:1.1}
-  .hero-card p{opacity:.7;font-size:14px}
-  .hero-card .emo{font-size:96px;line-height:1;text-align:center;margin:10px 0}
-  .hero-card .row{display:flex;justify-content:space-between;align-items:center;margin-top:8px}
-  .hero-card .pr{font-size:28px;font-weight:800;color:var(--yellow)}
-  .plus{width:48px;height:48px;border-radius:16px;background:var(--yellow);color:var(--ink);font-size:26px;font-weight:800;display:grid;place-items:center;transition:transform .15s}
-  .plus:active{transform:scale(.9)}
-  .hero-card .hal{position:absolute;top:-18px;right:-14px}
+  /* ---------- App bar ---------- */
+  header{position:sticky;top:0;z-index:60;background:var(--ink);color:#fff}
+  .appbar{height:64px;display:flex;align-items:center;gap:16px}
+  .logo{display:flex;align-items:center;gap:10px;font-weight:800;font-size:18px;white-space:nowrap}
+  .logo .mark{width:38px;height:38px;border-radius:12px;background:var(--yellow);color:var(--ink);display:grid;place-items:center;font-weight:800;font-size:19px}
+  .search{flex:1;max-width:520px;margin:0 auto;display:flex;align-items:center;gap:10px;background:var(--ink2);border-radius:14px;padding:0 14px;height:44px}
+  .search input{flex:1;background:transparent;border:0;outline:0;min-width:0;color:#fff}
+  .search input::placeholder{color:#b9b3bf}
+  .ab-r{display:flex;align-items:center;gap:8px}
+  .ab-btn{height:44px;min-width:44px;border-radius:14px;background:var(--ink2);display:grid;place-items:center;padding:0 12px;font-weight:700;font-size:14px}
+  .ab-btn.y{background:var(--yellow);color:var(--ink);display:flex;gap:8px;align-items:center}
+  .ab-btn.y b{background:var(--ink);color:var(--yellow);border-radius:8px;min-width:22px;height:22px;display:grid;place-items:center;font-size:12px;padding:0 5px}
 
-  /* Chips */
-  section{padding:36px 0 0}
-  .h2{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:14px}
-  .h2 h2{font-size:24px;font-weight:800}
-  .h2 a,.h2 span{color:var(--muted);font-size:14px}
-  .cats{display:flex;gap:12px;overflow-x:auto;scrollbar-width:none;padding:4px 2px 10px}
-  .cats::-webkit-scrollbar{display:none}
-  .cat{flex:0 0 auto;display:flex;flex-direction:column;align-items:center;gap:8px;width:86px;font-size:13px;font-weight:500;text-align:center}
-  .cat .ic{width:68px;height:68px;border-radius:22px;background:var(--card);box-shadow:var(--shadow);display:grid;place-items:center;font-size:30px;transition:.2s;border:2px solid transparent}
-  .cat.on .ic{background:var(--ink);border-color:var(--ink)}
-  .cat.on{font-weight:800}
+  /* ---------- Store hero ---------- */
+  .cover{height:220px;background:var(--yellow);position:relative;overflow:hidden}
+  .cover::before{content:"";position:absolute;inset:0;opacity:.16;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='56' height='56' viewBox='0 0 56 56'%3E%3Cg fill='none' stroke='%232A272C' stroke-width='2'%3E%3Cpath d='M28 3 L53 28 L28 53 L3 28 Z'/%3E%3Cpath d='M28 15 L41 28 L28 41 L15 28 Z'/%3E%3C/g%3E%3C/svg%3E");background-size:56px 56px}
+  .cover .food{position:absolute;right:6%;top:50%;transform:translateY(-58%);display:flex;gap:6px;font-size:84px;filter:drop-shadow(0 14px 18px rgba(42,39,44,.3))}
+  .cover .food span:nth-child(2){transform:translateY(-22px) rotate(8deg)}
+  .cover .food span:nth-child(3){transform:rotate(-10deg)}
+  .store{position:relative;margin-top:-90px;z-index:2}
+  .store-card{background:var(--card);border-radius:28px;box-shadow:var(--shadow);padding:24px;display:grid;grid-template-columns:auto 1fr auto;gap:22px;align-items:center}
+  .store-logo{width:108px;height:108px;border-radius:28px;background:var(--ink);color:var(--yellow);display:grid;place-items:center;font-weight:800;font-size:46px;border:5px solid #fff;box-shadow:var(--shadow);margin-top:-56px;align-self:start}
+  .store h1{font-size:clamp(24px,3.4vw,34px);font-weight:800;line-height:1.1;letter-spacing:-.5px}
+  .cuisine{color:var(--muted);margin-top:4px;font-size:15px}
+  .chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+  .chip{display:inline-flex;align-items:center;gap:6px;background:var(--bg);border-radius:999px;padding:6px 12px;font-size:13px;font-weight:600}
+  .chip.open{background:#E6F6EC;color:var(--green)}
+  .chip.open i{width:8px;height:8px;border-radius:50%;background:var(--green)}
+  .chip.closed{background:#FDECEC;color:#B42318}
+  .chip.closed i{width:8px;height:8px;border-radius:50%;background:#B42318}
+  .chip.star{background:var(--soft)}
+  .store-cta{display:flex;flex-direction:column;gap:8px;align-items:stretch;min-width:190px}
+  .btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:13px 18px;border-radius:14px;font-weight:700;font-size:15px;white-space:nowrap}
+  .btn-ink{background:var(--ink);color:var(--yellow)}
+  .btn-y{background:var(--yellow);color:var(--ink)}
+  .btn-line{background:var(--bg);color:var(--ink)}
+  .halal-wrap{display:flex;align-items:center;gap:8px}
 
-  /* Popular rail */
-  .rail{display:flex;gap:14px;overflow-x:auto;scrollbar-width:none;padding:4px 2px 16px;scroll-snap-type:x mandatory}
-  .rail::-webkit-scrollbar{display:none}
-  .pop{flex:0 0 240px;scroll-snap-align:start;background:var(--card);border-radius:var(--r);padding:16px;box-shadow:var(--shadow);display:flex;flex-direction:column;gap:8px}
-  .pop .thumb{height:120px;border-radius:16px;background:var(--soft);display:grid;place-items:center;font-size:58px}
-  .pop:nth-child(3n+2) .thumb{background:var(--yellow)}
-  .pop:nth-child(3n) .thumb{background:#EDE9F2}
-  .pop h4{font-size:16px;font-weight:700}
-  .pop .row{display:flex;justify-content:space-between;align-items:center}
-  .pop .pr{font-weight:800;font-size:18px}
-  .pop .plus{width:40px;height:40px;border-radius:12px;font-size:22px;background:var(--ink);color:var(--yellow)}
+  /* ---------- Reviews slider ---------- */
+  .reviews{margin-top:22px;background:var(--ink);color:#fff;border-radius:28px;padding:26px 26px 20px;position:relative;overflow:hidden}
+  .reviews::after{content:"\201C";position:absolute;right:24px;top:-30px;font-size:220px;line-height:1;color:var(--yellow);opacity:.12;font-family:Georgia,serif}
+  .rv-head{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:14px;position:relative;z-index:1}
+  .rv-head h2{font-size:20px;font-weight:800}
+  .rv-score{display:flex;align-items:center;gap:10px}
+  .rv-score .big{font-size:34px;font-weight:800;color:var(--yellow);line-height:1}
+  .rv-score .stars{color:var(--yellow);letter-spacing:2px;font-size:14px}
+  .rv-score small{display:block;color:#c9c3cf;font-size:12px}
+  .slider{position:relative;z-index:1}
+  .track{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scroll-behavior:smooth;scrollbar-width:none;gap:16px}
+  .track::-webkit-scrollbar{display:none}
+  .slide{flex:0 0 calc((100% - 16px)/2);scroll-snap-align:start;background:var(--ink2);border-radius:20px;padding:22px;display:flex;flex-direction:column;gap:14px;min-height:190px}
+  .slide .st{color:var(--yellow);font-size:40px;line-height:.6;font-family:Georgia,serif;height:18px}
+  .slide q{font-size:18px;font-weight:600;line-height:1.4;flex:1;quotes:none}
+  .who{display:flex;align-items:center;gap:10px}
+  .who .av{width:38px;height:38px;border-radius:50%;background:var(--yellow);color:var(--ink);display:grid;place-items:center;font-weight:800}
+  .who b{display:block;font-size:14px}
+  .who small{color:#c9c3cf;font-size:12px}
+  .rv-foot{display:flex;justify-content:space-between;align-items:center;margin-top:16px;position:relative;z-index:1}
+  .dots{display:flex;gap:6px}
+  .dots button{width:8px;height:8px;border-radius:999px;background:rgba(255,255,255,.3);transition:width .25s,background .25s}
+  .dots button.on{width:26px;background:var(--yellow)}
+  .arrows{display:flex;gap:8px;align-items:center}
+  .arrows button{width:40px;height:40px;border-radius:12px;background:var(--ink2);color:#fff;font-size:18px}
+  .arrows button:hover{background:var(--yellow);color:var(--ink)}
+  .arrows a{font-size:13px;color:#c9c3cf;margin-right:8px;text-decoration:underline;text-underline-offset:3px}
 
-  /* List */
-  .list{display:grid;grid-template-columns:1fr 1fr;gap:12px}
-  .item{background:var(--card);border-radius:var(--r);padding:12px;display:grid;grid-template-columns:84px 1fr auto;gap:14px;align-items:center;box-shadow:var(--shadow)}
-  .item .thumb{width:84px;height:84px;border-radius:18px;background:var(--soft);display:grid;place-items:center;font-size:40px}
-  .item h4{font-size:16px;font-weight:700;line-height:1.2}
-  .item p{font-size:13px;color:var(--muted);margin-top:2px;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
-  .item .pr{font-weight:800;margin-top:6px}
+  /* ---------- 3-column shop layout ---------- */
+  .shop{display:grid;grid-template-columns:200px minmax(0,1fr) 340px;gap:24px;align-items:start;margin-top:28px;padding-bottom:48px}
+  .shop > *{min-width:0}
+  .cats{position:sticky;top:84px;display:flex;flex-direction:column;gap:2px}
+  .cats .lbl{font-size:12px;font-weight:700;letter-spacing:1px;text-transform:uppercase;color:var(--muted);padding:0 12px 8px}
+  .cats a{display:flex;align-items:center;gap:10px;padding:10px 12px;border-radius:12px;font-weight:600;font-size:14px;color:var(--muted)}
+  .cats a span{font-size:18px}
+  .cats a.on{background:var(--card);color:var(--ink);box-shadow:var(--shadow)}
+
+  .sec{margin-bottom:34px;scroll-margin-top:90px}
+  .sec-h{display:flex;align-items:baseline;justify-content:space-between;gap:10px;margin-bottom:14px}
+  .sec-h h3{font-size:22px;font-weight:800}
+  .sec-h span{color:var(--muted);font-size:13px}
+  .grid{display:grid;grid-template-columns:repeat(2,1fr);gap:14px}
+  .item{background:var(--card);border-radius:var(--r);box-shadow:var(--shadow);display:grid;grid-template-columns:1fr 96px;gap:12px;padding:14px;align-items:center;cursor:pointer;transition:transform .15s,box-shadow .15s;text-align:left}
+  .item:hover{transform:translateY(-2px);box-shadow:0 1px 2px rgba(42,39,44,.06),0 16px 30px -14px rgba(42,39,44,.28)}
+  .item h4{font-size:15.5px;font-weight:700;line-height:1.25}
+  .item p{font-size:13px;color:var(--muted);margin-top:4px;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+  .item .pr{margin-top:8px;font-weight:800}
   .item .pr small{font-weight:500;color:var(--muted)}
-  .item .plus{width:42px;height:42px;border-radius:14px;background:var(--ink);color:var(--yellow);font-size:22px}
-  .veg{display:inline-block;font-size:10px;font-weight:700;background:#e5f7ea;color:#2e7a42;border-radius:6px;padding:1px 6px;margin-left:6px;vertical-align:middle}
-  .note{background:var(--soft);border-radius:14px;padding:10px 14px;font-size:13px;margin-top:12px}
-  .nores{grid-column:1/-1;text-align:center;color:var(--muted);padding:30px}
+  .thumb{width:96px;height:96px;border-radius:16px;background:var(--soft);display:grid;place-items:center;font-size:44px;position:relative}
+  .thumb .add{position:absolute;right:-6px;bottom:-6px;width:34px;height:34px;border-radius:12px;background:var(--ink);color:var(--yellow);font-weight:800;font-size:20px;display:grid;place-items:center;border:3px solid #fff}
+  .badge{display:inline-block;font-size:11px;font-weight:700;border-radius:6px;padding:2px 7px;margin:6px 4px 0 0}
+  .badge.hot{background:var(--yellow)}
+  .badge.veg{background:#E6F6EC;color:var(--green)}
+  .extras{background:var(--soft);border-radius:14px;padding:10px 14px;font-size:13px;margin-top:12px}
+  .nores{background:var(--card);border-radius:var(--r);padding:30px;text-align:center;color:var(--muted)}
+
+  /* Basket panel */
+  .basket{position:sticky;top:84px;background:var(--card);border-radius:24px;box-shadow:var(--shadow);display:flex;flex-direction:column;max-height:calc(100vh - 104px)}
+  .bk-h{padding:18px 20px 10px;display:flex;justify-content:space-between;align-items:center}
+  .bk-h h3{font-size:20px;font-weight:800}
+  .bk-h .x{display:none;width:38px;height:38px;border-radius:12px;background:var(--bg)}
+  .pickup{margin:0 20px;background:var(--bg);border-radius:14px;padding:10px 12px;font-size:13px;display:flex;gap:8px;align-items:center}
+  .bk-b{padding:6px 20px;overflow-y:auto;flex:1}
+  .ln{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:12px 0;border-bottom:1px solid var(--line);font-size:14px}
+  .ln b{display:block;font-weight:600}
+  .ln small{color:var(--muted)}
+  .q{display:flex;align-items:center;gap:6px;background:var(--bg);border-radius:12px;padding:3px}
+  .q button{width:28px;height:28px;border-radius:9px;background:#fff;font-weight:800}
+  .empty{text-align:center;color:var(--muted);padding:28px 0;font-size:14px}
+  .empty .e{font-size:40px;display:block;margin-bottom:6px}
+  .form{display:grid;gap:8px;margin-top:12px}
+  .form input{width:100%;padding:12px 14px;border-radius:12px;border:1.5px solid var(--line);background:var(--bg)}
+  .form input:focus{outline:0;border-color:var(--ink)}
+  .form .two{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+  .bk-f{padding:14px 20px 18px;border-top:1px solid var(--line)}
+  .sum{display:flex;justify-content:space-between;font-weight:800;font-size:17px;margin-bottom:10px}
+  .primary{width:100%;background:var(--ink);color:var(--yellow);border-radius:14px;padding:15px;font-weight:800;font-size:15px;display:flex;justify-content:center;gap:10px}
+  .primary:disabled{opacity:.3;cursor:not-allowed}
+  .done{text-align:center;padding:10px 0 6px;display:none}
+  .done.show{display:block}
+  .done .ok{width:78px;height:78px;margin:6px auto 12px;border-radius:24px;background:var(--yellow);display:grid;place-items:center;font-size:38px;font-weight:800;animation:pop .4s ease-out}
+  @keyframes pop{from{transform:scale(.4) rotate(-20deg);opacity:0}to{transform:none;opacity:1}}
+  .done h4{font-size:24px;font-weight:800}
+  .done p{color:var(--muted);font-size:14px;margin-top:6px}
+  .rcpt{text-align:left;background:var(--bg);border-radius:14px;padding:12px;font-family:ui-monospace,Consolas,monospace;font-size:12px;white-space:pre-wrap;margin:14px 0}
 
   /* Info */
-  .info{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:40px auto 0}
-  .tile{background:var(--card);border-radius:var(--r);padding:22px;box-shadow:var(--shadow);display:flex;flex-direction:column;gap:6px}
-  .tile .ic{width:46px;height:46px;border-radius:14px;background:var(--yellow);display:grid;place-items:center;font-size:22px;margin-bottom:6px}
-  .tile h4{font-weight:800;font-size:18px}
-  .tile p{color:var(--muted);font-size:14px;flex:1}
-  .pill-row{display:flex;gap:8px;flex-wrap:wrap;margin-top:8px}
-  .pill{padding:10px 16px;border-radius:12px;font-weight:700;font-size:14px;background:var(--ink);color:var(--yellow)}
-  .pill.l{background:var(--bg);color:var(--ink)}
-  footer{text-align:center;color:var(--muted);font-size:13px;padding:36px 16px 120px}
+  .info{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;padding-bottom:40px}
+  .tile{background:var(--card);border-radius:var(--r);box-shadow:var(--shadow);padding:20px;display:flex;gap:14px}
+  .tile .ic{flex:0 0 46px;height:46px;border-radius:14px;background:var(--soft);display:grid;place-items:center;font-size:22px}
+  .tile h4{font-size:16px;font-weight:800}
+  .tile p{color:var(--muted);font-size:14px}
+  .tile .lnk{display:inline-block;margin-top:8px;font-weight:700;font-size:14px;border-bottom:2px solid var(--yellow)}
+  footer{text-align:center;color:var(--muted);font-size:13px;padding:0 16px 32px}
 
-  /* Floating basket */
-  .fab{position:fixed;right:24px;bottom:24px;z-index:60;background:var(--ink);color:#fff;border-radius:20px;padding:12px 12px 12px 20px;display:flex;align-items:center;gap:16px;box-shadow:0 20px 40px -12px rgba(42,39,44,.6);transform:translateY(160%);transition:transform .3s}
-  .fab.show{transform:none}
-  .fab b{color:var(--yellow)}
-  .fab span.go{background:var(--yellow);color:var(--ink);padding:10px 16px;border-radius:14px;font-weight:800}
-
-  /* Sheets */
+  /* Sheets (size picker; basket on small screens) */
   .scrim{position:fixed;inset:0;background:rgba(42,39,44,.5);opacity:0;pointer-events:none;transition:.25s;z-index:90}
   .scrim.on{opacity:1;pointer-events:auto}
-  .sheet{position:fixed;z-index:100;left:50%;bottom:0;width:min(560px,100%);max-height:92vh;background:var(--card);border-radius:28px 28px 0 0;transform:translate(-50%,105%);transition:transform .3s;display:flex;flex-direction:column}
-  .sheet.on{transform:translate(-50%,0)}
+  .picker{position:fixed;z-index:100;left:50%;bottom:0;width:min(520px,100%);max-height:92vh;background:var(--card);border-radius:28px 28px 0 0;transform:translate(-50%,105%);transition:transform .3s;display:flex;flex-direction:column}
+  .picker.on{transform:translate(-50%,0)}
+  @media (min-width:761px){
+    .picker{bottom:auto;top:50%;border-radius:28px;transform:translate(-50%,-45%) scale(.96);opacity:0;pointer-events:none;transition:.25s}
+    .picker.on{transform:translate(-50%,-50%);opacity:1;pointer-events:auto}
+  }
   .grab{width:44px;height:5px;border-radius:5px;background:var(--line);margin:10px auto 0}
-  .sh-h{display:flex;justify-content:space-between;align-items:center;padding:12px 22px}
-  .sh-h h3{font-size:22px;font-weight:800}
-  .close{width:38px;height:38px;border-radius:12px;background:var(--bg)}
-  .sh-b{padding:4px 22px 16px;overflow-y:auto;flex:1}
-  .sh-f{padding:14px 22px 22px;border-top:1px solid var(--line)}
-  .big-thumb{height:150px;border-radius:20px;background:var(--soft);display:grid;place-items:center;font-size:80px;margin-bottom:14px}
-  .radio{display:flex;justify-content:space-between;align-items:center;padding:14px 16px;border:2px solid var(--line);border-radius:16px;margin-top:8px;cursor:pointer;font-weight:500}
+  .pk-h{display:flex;justify-content:space-between;align-items:center;padding:12px 22px 4px}
+  .pk-h h3{font-size:21px;font-weight:800}
+  .pk-x{width:38px;height:38px;border-radius:12px;background:var(--bg)}
+  .pk-b{padding:6px 22px 14px;overflow-y:auto}
+  .pk-thumb{height:140px;border-radius:20px;background:var(--soft);display:grid;place-items:center;font-size:76px;margin:8px 0 12px}
+  .radio{display:flex;justify-content:space-between;align-items:center;padding:13px 14px;border:2px solid var(--line);border-radius:14px;margin-top:8px;cursor:pointer;font-weight:600}
   .radio.on{border-color:var(--ink);background:var(--soft)}
-  .radio .dot{width:20px;height:20px;border-radius:50%;border:2px solid var(--muted);margin-right:12px;display:inline-block;vertical-align:middle}
+  .radio .dot{width:20px;height:20px;border-radius:50%;border:2px solid var(--muted);margin-right:10px;display:inline-block;vertical-align:middle}
   .radio.on .dot{border:6px solid var(--ink)}
   .stepper{display:flex;align-items:center;gap:14px;justify-content:center;margin-top:16px}
   .stepper button{width:44px;height:44px;border-radius:14px;background:var(--bg);font-size:22px;font-weight:800}
   .stepper b{font-size:20px;min-width:24px;text-align:center}
-  .primary{width:100%;background:var(--ink);color:var(--yellow);padding:16px;border-radius:16px;font-weight:800;font-size:16px;display:flex;justify-content:space-between}
-  .primary:disabled{opacity:.35;cursor:not-allowed}
-  .ln{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:12px 0;border-bottom:1px solid var(--line)}
-  .ln small{display:block;color:var(--muted)}
-  .q{display:flex;align-items:center;gap:8px;background:var(--bg);border-radius:12px;padding:4px}
-  .q button{width:30px;height:30px;border-radius:10px;background:#fff;font-weight:800}
-  .form{display:grid;gap:10px;margin-top:16px}
-  .form input{width:100%;padding:14px;border-radius:14px;border:2px solid var(--line);background:var(--bg)}
-  .form input:focus{outline:0;border-color:var(--ink)}
-  .two{display:grid;grid-template-columns:1fr 1fr;gap:10px}
-  .pick{background:var(--soft);border-radius:14px;padding:10px 14px;font-size:13px}
-  .empty{text-align:center;color:var(--muted);padding:30px 0}
-  .done{text-align:center;padding:10px 0 4px}
-  .done .ok{width:84px;height:84px;border-radius:28px;background:var(--yellow);display:grid;place-items:center;font-size:42px;font-weight:800;margin:0 auto 14px;transform:rotate(-6deg)}
-  .done h4{font-size:28px;font-weight:800}
-  .done p{color:var(--muted);margin-top:6px}
-  .rcpt{text-align:left;background:var(--bg);border-radius:16px;padding:14px;font-family:ui-monospace,Consolas,monospace;font-size:12.5px;white-space:pre-wrap;margin:16px 0}
+  .pk-f{padding:12px 22px 20px;border-top:1px solid var(--line)}
 
-  .toast{position:fixed;left:50%;top:80px;transform:translate(-50%,-200px);background:var(--ink);color:#fff;padding:12px 18px;border-radius:14px;font-weight:500;z-index:120;transition:.3s;white-space:nowrap;max-width:92vw;overflow:hidden;text-overflow:ellipsis}
+  .toast{position:fixed;left:50%;top:78px;transform:translate(-50%,-200px);background:var(--ink);color:#fff;padding:12px 18px;border-radius:14px;font-weight:600;z-index:120;transition:.3s;white-space:nowrap;max-width:92vw;overflow:hidden;text-overflow:ellipsis;box-shadow:0 10px 30px rgba(0,0,0,.25)}
   .toast.show{transform:translate(-50%,0)}
 
-  @media (max-width:860px){
-    .hello{grid-template-columns:1fr}
-    .hero-card{display:none}
-    .list,.info{grid-template-columns:1fr}
-    .navlinks{display:none}
-    .fab{left:12px;right:12px;bottom:12px;justify-content:space-between}
+  /* Mobile bottom tab bar */
+  .tabbar{display:none}
+
+  /* ---------- Responsive ---------- */
+  @media (max-width:1100px){
+    .shop{grid-template-columns:minmax(0,1fr) 330px}
+    .cats{display:none}
+    .catbar{display:flex !important}
   }
+  .catbar{display:none;gap:8px;overflow-x:auto;scrollbar-width:none;position:sticky;top:64px;z-index:30;background:var(--bg);padding:10px 0;margin-bottom:6px}
+  .catbar::-webkit-scrollbar{display:none}
+  .catbar a{flex:0 0 auto;padding:9px 14px;border-radius:999px;background:var(--card);box-shadow:var(--shadow);font-weight:600;font-size:14px;white-space:nowrap}
+  .catbar a.on{background:var(--ink);color:var(--yellow)}
+
+  @media (max-width:860px){
+    .shop{grid-template-columns:minmax(0,1fr)}
+    /* basket becomes full sheet */
+    .basket{position:fixed;left:0;right:0;bottom:0;top:auto;z-index:100;border-radius:28px 28px 0 0;max-height:92vh;transform:translateY(105%);transition:transform .3s}
+    .basket.on{transform:none}
+    .bk-h .x{display:grid;place-items:center}
+    .store-card{grid-template-columns:1fr;gap:14px;padding:20px}
+    .store-logo{width:88px;height:88px;font-size:38px;margin-top:-64px}
+    .store-cta{flex-direction:row;flex-wrap:wrap;min-width:0}
+    .store-cta .btn{flex:1}
+    .info{grid-template-columns:1fr}
+  }
+  @media (max-width:760px){
+    .search{display:none}
+    .appbar{justify-content:space-between}
+    .ab-btn.y{display:none}
+    .cover{height:170px}
+    .cover .food{font-size:58px;right:4%}
+    .store{margin-top:-60px}
+    .grid{grid-template-columns:1fr}
+    .slide{flex-basis:88%}
+    .slide q{font-size:16px}
+    .reviews{padding:22px 18px 16px;border-radius:24px}
+    .msearch{display:flex !important}
+    .tabbar{display:grid;grid-template-columns:repeat(4,1fr);position:fixed;left:0;right:0;bottom:0;z-index:70;background:#fff;border-top:1px solid var(--line);padding:6px 6px calc(6px + env(safe-area-inset-bottom))}
+    .tabbar a,.tabbar button{display:flex;flex-direction:column;align-items:center;gap:2px;font-size:11px;font-weight:700;color:var(--muted);padding:6px 0;position:relative}
+    .tabbar .ti{font-size:20px;line-height:1}
+    .tabbar .on{color:var(--ink)}
+    .tabbar .cnt{position:absolute;top:0;left:calc(50% + 6px);background:var(--yellow);color:var(--ink);border-radius:999px;min-width:18px;height:18px;font-size:10px;display:grid;place-items:center;padding:0 4px}
+    .tabbar .tot{color:var(--ink)}
+    body{padding-bottom:76px}
+    .toast{top:72px}
+  }
+  .msearch{display:none;align-items:center;gap:10px;background:var(--card);box-shadow:var(--shadow);border-radius:16px;padding:0 14px;height:48px;margin-top:16px}
+  .msearch input{flex:1;border:0;outline:0;background:transparent;min-width:0}
+  @media (prefers-reduced-motion:reduce){.track{scroll-behavior:auto}}
 </style>
 </head>
 <body>
 
-<div class="top" id="top">
-  <header id="hdr">
-    <div class="wrap bar">
-      <a href="#top" class="brand"><span class="mono">N</span><span>Noor's<small>Kebab &amp; Pizza House</small></span></a>
-      <div class="bar-r">
-        <nav class="navlinks"><a href="#menu">Menu</a><a href="#info">Visit</a></nav>
-        <a class="icon-btn" href="tel:0893104036" aria-label="Call">📞</a>
-        <button class="icon-btn" onclick="openCart()" aria-label="Open basket">🛍️<span class="badge" id="count">0</span></button>
-      </div>
-    </div>
-  </header>
-  <div class="wrap hello">
-    <div>
-      <span class="status"><i></i>Open 7 days · 10:30am – 9pm</span>
-      <h1>Hungry?<br>Let's get you fed.</h1>
-      <p>Kebabs, meat boxes, pide, gözleme &amp; pizza. Order now, pick up hot in Canning Vale.</p>
-      <label class="search">🔍<input id="q" placeholder="Search e.g. doner, pide, chips" aria-label="Search the menu"><button onclick="document.getElementById('menu').scrollIntoView({behavior:'smooth'})">Search</button></label>
-    </div>
-    <div class="hero-card">
-      <span class="hal" id="hal"></span>
-      <small>Today's pick</small>
-      <h3>Mixed Meat Box</h3>
-      <p>Chicken &amp; lamb, chips, sauce. Large.</p>
-      <div class="emo">🍟</div>
-      <div class="row"><span class="pr">$20</span><button class="plus" data-quick="Mixed Meat Box|Large|20" aria-label="Add Mixed Meat Box">+</button></div>
+<header>
+  <div class="wrap appbar">
+    <a href="#top" class="logo"><span class="mark">N</span>Noor's</a>
+    <label class="search">🔍<input id="q" placeholder="Search kebabs, pide, pizza…" aria-label="Search the menu"></label>
+    <div class="ab-r">
+      <a class="ab-btn" href="tel:0893104036" aria-label="Call the shop">📞</a>
+      <button class="ab-btn y" onclick="openBasket()"><span>Basket</span><b id="count">0</b></button>
     </div>
   </div>
-</div>
+</header>
+
+<div id="top" class="cover" aria-hidden="true"><div class="food"><span>🥙</span><span>🍕</span><span>🍟</span></div></div>
 
 <main class="wrap">
-  <section>
-    <div class="h2"><h2>Categories</h2></div>
-    <div class="cats" id="cats"></div>
+  <!-- Store card -->
+  <div class="store">
+    <div class="store-card">
+      <div class="store-logo">N</div>
+      <div>
+        <h1>Noor's Kebab &amp; Pizza House</h1>
+        <p class="cuisine">Turkish · Kebabs · Pide · Gözleme · Pizza</p>
+        <div class="chips">
+          <span class="chip" id="openChip"><i></i><span id="openText">Open 7 days</span></span>
+          <span class="chip star">★ 4.3 · 64 reviews</span>
+          <span class="chip">🛍️ Pick up</span>
+          <span class="chip halal-wrap" id="halalChip"></span>
+          <span class="chip">📍 Canning Vale</span>
+        </div>
+      </div>
+      <div class="store-cta">
+        <a class="btn btn-ink" href="#menu">Start order</a>
+        <a class="btn btn-line" id="dirTop" target="_blank" rel="noopener">Directions</a>
+      </div>
+    </div>
+    <label class="msearch">🔍<input id="q2" placeholder="Search kebabs, pide, pizza…" aria-label="Search the menu"></label>
+  </div>
+
+  <!-- Reviews slider -->
+  <section class="reviews" id="reviews" aria-roledescription="carousel" aria-label="Customer reviews">
+    <div class="rv-head">
+      <h2>What our customers say</h2>
+      <div class="rv-score"><span class="big">4.3</span><span><span class="stars">★★★★☆</span><small>64 Google reviews</small></span></div>
+    </div>
+    <div class="slider">
+      <div class="track" id="track"></div>
+    </div>
+    <div class="rv-foot">
+      <div class="dots" id="dots"></div>
+      <div class="arrows">
+        <a id="allReviews" target="_blank" rel="noopener">Read all on Google</a>
+        <button onclick="slideBy(-1)" aria-label="Previous review">←</button>
+        <button onclick="slideBy(1)" aria-label="Next review">→</button>
+      </div>
+    </div>
   </section>
 
-  <section>
-    <div class="h2"><h2>Popular right now 🔥</h2><span>Swipe →</span></div>
-    <div class="rail" id="rail"></div>
-  </section>
+  <!-- Shop -->
+  <div class="shop" id="menu">
+    <nav class="cats" id="cats" aria-label="Menu categories"></nav>
 
-  <section id="menu">
-    <div class="h2"><h2 id="listTitle">All items</h2><span id="listCount"></span></div>
-    <div class="list" id="list"></div>
-    <p class="note" id="extras" style="display:none"></p>
-  </section>
+    <div>
+      <nav class="catbar" id="catbar" aria-label="Menu categories"></nav>
+      <div id="sections"></div>
+    </div>
+
+    <aside class="basket" id="basket" aria-label="Your basket">
+      <div class="bk-h"><h3 id="bkTitle">Your basket</h3><button class="x" onclick="closeAll()" aria-label="Close">✕</button></div>
+      <div class="pickup" id="pickupNote">🛍️ Pick up · Shop 8/395 Warton Rd · pay in store</div>
+      <div class="bk-b">
+        <div id="build">
+          <div id="lines"></div>
+          <div class="form" id="form">
+            <input id="name" placeholder="Your name" autocomplete="name">
+            <input id="phone" type="tel" placeholder="Phone number" autocomplete="tel">
+            <div class="two"><input id="time" placeholder="Pick up (ASAP)"><input id="notes" placeholder="Notes / extras"></div>
+          </div>
+        </div>
+        <div class="done" id="done">
+          <div class="ok">✓</div>
+          <h4>Order received!</h4>
+          <p>Thanks <b id="dName"></b>! Order <b id="dNum"></b> will be ready for pick up <b id="dTime"></b>.</p>
+          <div class="rcpt" id="rcpt"></div>
+          <p>Need a change? Call <a href="tel:0893104036"><b>(08) 9310 4036</b></a></p>
+        </div>
+      </div>
+      <div class="bk-f">
+        <div class="sum" id="sumRow"><span>Total</span><span id="total">$0.00</span></div>
+        <button class="primary" id="submit" onclick="send()">Submit order</button>
+        <button class="primary" id="doneBtn" style="display:none" onclick="finish()">Start a new order</button>
+      </div>
+    </aside>
+  </div>
 
   <div class="info" id="info">
-    <div class="tile"><div class="ic">📍</div><h4>Shop 8/395 Warton Rd</h4><p>Canning Vale WA 6155 · Amherst Commercial Centre</p><div class="pill-row"><a class="pill" id="dir" target="_blank" rel="noopener">Directions</a></div></div>
-    <div class="tile"><div class="ic">⏰</div><h4>Open 7 days</h4><p>10:30am – 9pm · Dine in or take away · Halal certified</p><div class="pill-row"><a class="pill" href="tel:0893104036">Call (08) 9310 4036</a></div></div>
-    <div class="tile"><div class="ic">🛵</div><h4>Delivery</h4><p>Get it delivered through your favourite app.</p><div class="pill-row"><a class="pill l" id="uber" target="_blank" rel="noopener">Uber Eats</a><a class="pill l" id="dd" target="_blank" rel="noopener">DoorDash</a></div></div>
+    <div class="tile"><div class="ic">📍</div><div><h4>Shop 8/395 Warton Rd</h4><p>Canning Vale WA 6155 · Amherst Commercial Centre</p><a class="lnk" id="dir" target="_blank" rel="noopener">Get directions</a></div></div>
+    <div class="tile"><div class="ic">⏰</div><div><h4>Open 7 days</h4><p>10:30am – 9pm · Dine in or take away</p><a class="lnk" href="tel:0893104036">Call (08) 9310 4036</a></div></div>
+    <div class="tile"><div class="ic">🛵</div><div><h4>Want delivery?</h4><p>Find us on the delivery apps.</p><a class="lnk" id="uber" target="_blank" rel="noopener">Uber Eats</a> &nbsp; <a class="lnk" id="dd" target="_blank" rel="noopener">DoorDash</a></div></div>
   </div>
 </main>
 
-<footer>© <span id="yr"></span> Noor's Kebab &amp; Pizza House · ★ 4.3 from 64 Google reviews</footer>
+<footer>© <span id="yr"></span> Noor's Kebab &amp; Pizza House · Halal certified by the WA Halal Authority</footer>
 
-<button class="fab" id="fab" onclick="openCart()"><span><b id="fcount">0</b> items · <b id="ftotal">$0.00</b></span><span class="go">View basket</span></button>
+<!-- Mobile tab bar -->
+<nav class="tabbar" aria-label="App navigation">
+  <a href="#top" class="on"><span class="ti">🏠</span>Home</a>
+  <a href="#menu"><span class="ti">📋</span>Menu</a>
+  <a href="#reviews"><span class="ti">⭐</span>Reviews</a>
+  <button onclick="openBasket()"><span class="ti">🛍️</span><span class="cnt" id="tcount">0</span><span class="tot" id="ttotal">$0.00</span></button>
+</nav>
 
 <div class="scrim" id="scrim" onclick="closeAll()"></div>
 
-<!-- Item picker -->
-<div class="sheet" id="itemSheet" role="dialog" aria-label="Choose options">
+<!-- Size picker -->
+<div class="picker" id="picker" role="dialog" aria-label="Choose options">
   <div class="grab"></div>
-  <div class="sh-h"><h3 id="iName"></h3><button class="close" onclick="closeAll()" aria-label="Close">✕</button></div>
-  <div class="sh-b">
-    <div class="big-thumb" id="iThumb"></div>
-    <p id="iDesc" style="color:var(--muted)"></p>
-    <div id="iSizes"></div>
-    <div class="stepper"><button onclick="step(-1)" aria-label="Less">−</button><b id="iQty">1</b><button onclick="step(1)" aria-label="More">+</button></div>
+  <div class="pk-h"><h3 id="pkName"></h3><button class="pk-x" onclick="closeAll()" aria-label="Close">✕</button></div>
+  <div class="pk-b">
+    <div class="pk-thumb" id="pkThumb"></div>
+    <p id="pkDesc" style="color:var(--muted)"></p>
+    <div id="pkSizes"></div>
+    <div class="stepper"><button onclick="step(-1)" aria-label="Less">−</button><b id="pkQty">1</b><button onclick="step(1)" aria-label="More">+</button></div>
   </div>
-  <div class="sh-f"><button class="primary" onclick="addPicked()"><span>Add to basket</span><span id="iTotal"></span></button></div>
-</div>
-
-<!-- Basket -->
-<div class="sheet" id="cartSheet" role="dialog" aria-label="Your basket">
-  <div class="grab"></div>
-  <div class="sh-h"><h3 id="cTitle">Your basket</h3><button class="close" onclick="closeAll()" aria-label="Close">✕</button></div>
-  <div class="sh-b">
-    <div id="build">
-      <div id="lines"></div>
-      <div class="form" id="form">
-        <p class="pick">🛍️ Pick up from Shop 8/395 Warton Rd · pay in store</p>
-        <input id="name" placeholder="Your name" autocomplete="name">
-        <input id="phone" type="tel" placeholder="Phone number" autocomplete="tel">
-        <div class="two"><input id="time" placeholder="Pick up time (ASAP)"><input id="notes" placeholder="Notes / extras"></div>
-      </div>
-    </div>
-    <div class="done" id="done" style="display:none">
-      <div class="ok">✓</div>
-      <h4>Order received!</h4>
-      <p>Thanks <b id="dName"></b>! Order <b id="dNum"></b> will be ready for pick up <b id="dTime"></b>.</p>
-      <div class="rcpt" id="rcpt"></div>
-      <p style="font-size:13px">Need a change? Call <a href="tel:0893104036"><b>(08) 9310 4036</b></a></p>
-    </div>
-  </div>
-  <div class="sh-f">
-    <button class="primary" id="submit" onclick="send()"><span>Submit order</span><span id="total">$0.00</span></button>
-    <button class="primary" id="doneBtn" style="display:none;justify-content:center" onclick="finish()">Done</button>
-  </div>
+  <div class="pk-f"><button class="primary" onclick="addPicked()"><span>Add to basket</span><span id="pkTotal"></span></button></div>
 </div>
 
 <div class="toast" id="toast"></div>
@@ -274,68 +376,136 @@
 <script>
   const $ = id => document.getElementById(id);
   $("yr").textContent = new Date().getFullYear();
-  $("hal").innerHTML = halalSVG(74);
-  $("dir").href = SHOP.maps; $("uber").href = SHOP.uber; $("dd").href = SHOP.doordash;
-  addEventListener("scroll", () => $("hdr").classList.toggle("scrolled", scrollY > 10));
+  $("halalChip").innerHTML = halalSVG(22) + "Halal";
+  ["dir","dirTop","allReviews"].forEach(i => $(i).href = SHOP.maps);
+  $("uber").href = SHOP.uber; $("dd").href = SHOP.doordash;
 
-  // Flatten menu for search
-  const ALL = MENU.flatMap((c,ci) => c.items.map(it => ({...it, ci, icon:c.icon})));
-  let activeCat = -1;   // -1 = all
+  /* Open / closed status (Perth time, 10:30–21:00 every day) */
+  (function(){
+    try{
+      const t = new Intl.DateTimeFormat("en-AU",{timeZone:"Australia/Perth",hour:"numeric",minute:"numeric",hour12:false}).formatToParts(new Date());
+      const h = +t.find(p=>p.type==="hour").value % 24, m = +t.find(p=>p.type==="minute").value, mins = h*60+m;
+      const open = mins >= 630 && mins < 1260;
+      $("openChip").classList.add(open ? "open" : "closed");
+      $("openText").textContent = open ? "Open now · until 9pm" : "Closed · opens 10:30am";
+    }catch(e){ $("openText").textContent = "Open 7 days · 10:30am – 9pm"; }
+  })();
 
-  $("cats").innerHTML = [`<button class="cat on" data-c="-1"><span class="ic">🍴</span>All</button>`,
-    ...MENU.map((c,i) => `<button class="cat" data-c="${i}"><span class="ic">${c.icon}</span>${c.cat}</button>`)].join("");
-  $("cats").onclick = e => {
-    const b = e.target.closest("[data-c]"); if(!b) return;
-    activeCat = +b.dataset.c; $("q").value = "";
-    document.querySelectorAll(".cat").forEach(x => x.classList.toggle("on", x === b));
-    drawList();
-  };
+  /* ---------- Reviews slider (quotes from the shop's current website) ---------- */
+  const REVIEWS = [
+    {q:"Good service and heaps of seats and table to eat", who:"Happy customer", tag:"Dine in"},
+    {q:"Staff were super friendly, would highly recommend", who:"Local regular", tag:"Canning Vale"},
+    {q:"Ordered the meatbox — it had a generous portion of chips!", who:"Meat box fan", tag:"Take away"}
+  ];
+  const track = $("track");
+  track.innerHTML = REVIEWS.map(r => `
+    <article class="slide" aria-roledescription="slide">
+      <span class="st" aria-hidden="true">&ldquo;</span>
+      <q>${escHTML(r.q)}</q>
+      <div class="who"><span class="av">${r.who[0]}</span><div><b>${escHTML(r.who)}</b><small>${escHTML(r.tag)}</small></div></div>
+    </article>`).join("");
+  const slides = [...track.children];
+  let rvIndex = 0, autoTimer;
 
-  $("rail").innerHTML = ALL.filter(i => i.hot).concat(ALL.filter(i => ["Chicken Kebab","Kusbasi Pide","Cheesy Chips"].includes(i.n))).map(it =>
-    `<div class="pop"><div class="thumb">${it.icon}</div><h4>${it.n}</h4><div class="row"><span class="pr">${sizesOf(it).length>1?'<small style="font-weight:500;font-size:12px;color:var(--muted)">from </small>':''}${money(fromPrice(it))}</span><button class="plus" data-pick="${ALL.indexOf(it)}" aria-label="Add ${escHTML(it.n)}">+</button></div></div>`).join("");
-
-  function drawList(){
-    const q = $("q").value.trim().toLowerCase();
-    let items = ALL.map((it,i) => ({it,i}));
-    if(q) items = items.filter(({it}) => (it.n + " " + (it.d||"") + " " + MENU[it.ci].cat).toLowerCase().includes(q));
-    else if(activeCat >= 0) items = items.filter(({it}) => it.ci === activeCat);
-    $("listTitle").textContent = q ? `Results for “${$("q").value.trim()}”` : activeCat >= 0 ? MENU[activeCat].cat : "All items";
-    $("listCount").textContent = items.length + " items";
-    $("list").innerHTML = items.length ? items.map(({it,i}) => `
-      <div class="item">
-        <div class="thumb">${it.icon}</div>
-        <div><h4>${it.n}${it.veg?'<span class="veg">VEG</span>':''}</h4>${it.d?`<p>${it.d}</p>`:''}<div class="pr">${sizesOf(it).length>1?'<small>from </small>':''}${money(fromPrice(it))}</div></div>
-        <button class="plus" data-pick="${i}" aria-label="Add ${escHTML(it.n)}">+</button>
-      </div>`).join("") : `<div class="nores">No dishes match “${escHTML(q)}”.</div>`;
-    const c = activeCat >= 0 && !q ? MENU[activeCat] : null;
-    $("extras").style.display = c && c.extras ? "block" : "none"; $("extras").textContent = EXTRAS;
+  function perView(){ return Math.max(1, Math.round(track.clientWidth / slides[0].getBoundingClientRect().width)); }
+  function pages(){ return Math.max(1, slides.length - perView() + 1); }
+  function drawDots(){
+    $("dots").innerHTML = Array.from({length:pages()}, (_,i) => `<button class="${i===rvIndex?'on':''}" data-d="${i}" aria-label="Show review ${i+1}"></button>`).join("");
   }
-  $("q").addEventListener("input", () => { activeCat = -1; document.querySelectorAll(".cat").forEach((x,k) => x.classList.toggle("on", k===0)); drawList(); });
-  drawList();
+  function goTo(i){
+    rvIndex = (i + pages()) % pages();
+    track.scrollTo({left: slides[rvIndex].offsetLeft - track.offsetLeft, behavior:"smooth"});
+    drawDots();
+  }
+  function slideBy(d){ goTo(rvIndex + d); restartAuto(); }
+  $("dots").onclick = e => { const b = e.target.closest("[data-d]"); if(b){ goTo(+b.dataset.d); restartAuto(); } };
+  track.addEventListener("scroll", () => {
+    clearTimeout(track._t);
+    track._t = setTimeout(() => {
+      const x = track.scrollLeft;
+      let best = 0; slides.forEach((s,i) => { if(Math.abs(s.offsetLeft - track.offsetLeft - x) < Math.abs(slides[best].offsetLeft - track.offsetLeft - x)) best = i; });
+      rvIndex = Math.min(best, pages()-1); drawDots();
+    }, 120);
+  });
+  function restartAuto(){
+    clearInterval(autoTimer);
+    if(matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    autoTimer = setInterval(() => goTo(rvIndex + 1), 4500);
+  }
+  ["mouseenter","touchstart","focusin"].forEach(ev => $("reviews").addEventListener(ev, () => clearInterval(autoTimer), {passive:true}));
+  ["mouseleave","touchend","focusout"].forEach(ev => $("reviews").addEventListener(ev, restartAuto, {passive:true}));
+  addEventListener("resize", () => { rvIndex = Math.min(rvIndex, pages()-1); drawDots(); });
+  drawDots(); restartAuto();
 
-  // Item picker sheet
+  /* ---------- Menu ---------- */
+  const ALL = MENU.flatMap((c,ci) => c.items.map(it => ({...it, ci, icon:c.icon})));
+  const catLinks = MENU.map(c => `<a href="#${c.id}" data-id="${c.id}"><span>${c.icon}</span>${c.cat}</a>`).join("");
+  $("cats").innerHTML = `<span class="lbl">Menu</span>` + catLinks;
+  $("catbar").innerHTML = MENU.map(c => `<a href="#${c.id}" data-id="${c.id}">${c.icon} ${c.cat}</a>`).join("");
+
+  function itemCard(it){
+    const i = ALL.findIndex(a => a.n === it.n && a.ci === it.ci), multi = sizesOf(it).length > 1;
+    return `<button class="item" data-pick="${i}" aria-label="Add ${escHTML(it.n)}">
+      <div>
+        <h4>${it.n}</h4>
+        ${it.d ? `<p>${it.d}</p>` : ""}
+        <div class="pr">${multi ? "<small>from </small>" : ""}${money2(fromPrice(it))}</div>
+        ${it.hot ? '<span class="badge hot">🔥 Popular</span>' : ""}${it.veg ? '<span class="badge veg">Vegetarian</span>' : ""}
+      </div>
+      <div class="thumb">${it.icon}<span class="add">+</span></div>
+    </button>`;
+  }
+  function drawMenu(){
+    const q = ($("q").value || $("q2").value).trim().toLowerCase();
+    if(q){
+      const hits = ALL.filter(it => (it.n + " " + (it.d||"") + " " + MENU[it.ci].cat).toLowerCase().includes(q));
+      $("sections").innerHTML = `<div class="sec"><div class="sec-h"><h3>Results for “${escHTML(q)}”</h3><span>${hits.length} items</span></div>
+        ${hits.length ? `<div class="grid">${hits.map(itemCard).join("")}</div>` : `<div class="nores">No dishes match “${escHTML(q)}”. Try “kebab”, “pide” or “chips”.</div>`}</div>`;
+      return;
+    }
+    $("sections").innerHTML = MENU.map(c => `
+      <div class="sec" id="${c.id}">
+        <div class="sec-h"><h3>${c.icon} ${c.cat}</h3>${c.note ? `<span>${c.note}</span>` : ""}</div>
+        <div class="grid">${c.items.map(it => itemCard({...it, ci:MENU.indexOf(c), icon:c.icon}) ).join("")}</div>
+        ${c.extras ? `<p class="extras">${EXTRAS}</p>` : ""}
+      </div>`).join("");
+    observeSections();
+  }
+  ["q","q2"].forEach(id => $(id).addEventListener("input", e => {
+    const other = id === "q" ? "q2" : "q"; $(other).value = e.target.value; drawMenu();
+    if(e.target.value) document.getElementById("menu").scrollIntoView({behavior:"smooth", block:"start"});
+  }));
+
+  let spy;
+  function observeSections(){
+    spy && spy.disconnect();
+    spy = new IntersectionObserver(entries => entries.forEach(en => {
+      if(!en.isIntersecting) return;
+      document.querySelectorAll("[data-id]").forEach(a => a.classList.toggle("on", a.dataset.id === en.target.id));
+      const on = $("catbar").querySelector(".on");
+      if(on && getComputedStyle($("catbar")).display !== "none") $("catbar").scrollTo({left:on.offsetLeft - 16, behavior:"smooth"});
+    }), {rootMargin:"-35% 0px -60% 0px"});
+    MENU.forEach(c => { const el = $(c.id); el && spy.observe(el); });
+  }
+  drawMenu();
+
+  /* ---------- Size picker ---------- */
   let pick = null, size = 0, qty = 1;
   document.addEventListener("click", e => {
-    const p = e.target.closest("[data-pick]");
-    if(p){ openPicker(ALL[+p.dataset.pick]); return; }
-    const qk = e.target.closest("[data-quick]");
-    if(qk){ const [n,s,pr] = qk.dataset.quick.split("|"); toast("✓ " + Cart.add(n,s,+pr) + " added"); }
-  });
-  function openPicker(it){
+    const p = e.target.closest("[data-pick]"); if(!p) return;
+    const it = ALL[+p.dataset.pick];
+    if(!it.o){ toast("✓ " + Cart.add(it.n, "", it.p) + " added"); return; }
     pick = it; size = 0; qty = 1;
-    const sizes = sizesOf(it);
-    if(sizes.length === 1 && !it.o){ toast("✓ " + Cart.add(it.n, "", it.p) + " added"); return; }
-    $("iName").textContent = it.n; $("iThumb").textContent = it.icon; $("iDesc").textContent = it.d || MENU[it.ci].note || "";
-    drawPicker();
-    $("itemSheet").classList.add("on"); $("scrim").classList.add("on");
-  }
+    $("pkName").textContent = it.n; $("pkThumb").textContent = it.icon;
+    $("pkDesc").textContent = it.d || MENU[it.ci].note || "";
+    drawPicker(); $("picker").classList.add("on"); $("scrim").classList.add("on");
+  });
   function drawPicker(){
     const sizes = sizesOf(pick);
-    $("iSizes").innerHTML = sizes.map(([s,p],k) => `<div class="radio ${k===size?'on':''}" data-k="${k}"><span><span class="dot"></span>${s}</span><b>${money2(p)}</b></div>`).join("");
-    $("iQty").textContent = qty;
-    $("iTotal").textContent = money2(sizes[size][1] * qty);
+    $("pkSizes").innerHTML = sizes.map(([s,p],k) => `<div class="radio ${k===size?'on':''}" data-k="${k}" role="radio" aria-checked="${k===size}"><span><span class="dot"></span>${s}</span><b>${money2(p)}</b></div>`).join("");
+    $("pkQty").textContent = qty; $("pkTotal").textContent = money2(sizes[size][1] * qty);
   }
-  $("iSizes").onclick = e => { const r = e.target.closest("[data-k]"); if(r){ size = +r.dataset.k; drawPicker(); } };
+  $("pkSizes").onclick = e => { const r = e.target.closest("[data-k]"); if(r){ size = +r.dataset.k; drawPicker(); } };
   function step(d){ qty = Math.max(1, qty + d); drawPicker(); }
   function addPicked(){
     const [s,p] = sizesOf(pick)[size]; let label;
@@ -343,21 +513,24 @@
     closeAll(); toast(`✓ ${qty} × ${label} added`);
   }
 
-  // Basket
+  /* ---------- Basket ---------- */
   Cart.onChange(({keys,count,total}) => {
-    $("count").textContent = $("fcount").textContent = count;
-    $("total").textContent = $("ftotal").textContent = money2(total);
-    $("fab").classList.toggle("show", count > 0);
+    $("count").textContent = $("tcount").textContent = count;
+    $("total").textContent = $("ttotal").textContent = money2(total);
     $("lines").innerHTML = keys.length ? keys.map((k,i) => `<div class="ln"><div><b>${escHTML(k)}</b><small>${money2(Cart.lines[k].price)} each</small></div>
       <div class="q"><button data-i="${i}" data-d="-1" aria-label="Remove one">−</button><span>${Cart.lines[k].qty}</span><button data-i="${i}" data-d="1" aria-label="Add one">+</button></div></div>`).join("")
-      : `<div class="empty">🛍️<br>Your basket is empty.</div>`;
+      : `<div class="empty"><span class="e">🛍️</span>Your basket is empty.<br>Tap any dish to add it.</div>`;
     $("form").style.display = keys.length ? "grid" : "none";
     $("submit").disabled = !keys.length;
   });
   $("lines").onclick = e => { const b = e.target.closest("[data-i]"); if(b) Cart.change(Cart.totals().keys[+b.dataset.i], +b.dataset.d); };
 
-  function openCart(){ $("cartSheet").classList.add("on"); $("scrim").classList.add("on"); }
-  function closeAll(){ document.querySelectorAll(".sheet").forEach(s => s.classList.remove("on")); $("scrim").classList.remove("on"); }
+  const small = () => matchMedia("(max-width:860px)").matches;
+  function openBasket(){
+    if(small()){ $("basket").classList.add("on"); $("scrim").classList.add("on"); }
+    else $("basket").scrollIntoView({behavior:"smooth", block:"nearest"});
+  }
+  function closeAll(){ $("picker").classList.remove("on"); $("basket").classList.remove("on"); $("scrim").classList.remove("on"); }
   document.addEventListener("keydown", e => e.key === "Escape" && closeAll());
 
   async function send(){
@@ -369,16 +542,25 @@
     $("dTime").textContent = o.pickupTime === "ASAP" ? "as soon as possible" : "at " + o.pickupTime;
     $("rcpt").textContent = orderSummaryText(o);
     ["name","phone","time","notes"].forEach(i => $(i).value = "");
-    $("build").style.display = "none"; $("done").style.display = "block";
-    $("submit").style.display = "none"; $("doneBtn").style.display = "flex";
-    $("cTitle").textContent = "Thank you";
+    $("build").style.display = "none"; $("pickupNote").style.display = "none"; $("sumRow").style.display = "none";
+    $("done").classList.add("show"); $("submit").style.display = "none"; $("doneBtn").style.display = "flex";
+    $("bkTitle").textContent = "Thank you";
+    openBasket();
   }
   function finish(){
-    $("build").style.display = ""; $("done").style.display = "none";
-    $("submit").style.display = ""; $("doneBtn").style.display = "none";
-    $("cTitle").textContent = "Your basket"; closeAll();
+    $("build").style.display = ""; $("pickupNote").style.display = ""; $("sumRow").style.display = "";
+    $("done").classList.remove("show"); $("submit").style.display = ""; $("doneBtn").style.display = "none";
+    $("bkTitle").textContent = "Your basket"; closeAll();
   }
   function toast(m){ const t = $("toast"); t.textContent = m; t.classList.add("show"); clearTimeout(t._h); t._h = setTimeout(() => t.classList.remove("show"), 1700); }
+
+  /* Tab bar highlight */
+  const tabs = [...document.querySelectorAll(".tabbar a")];
+  addEventListener("scroll", () => {
+    const menuTop = $("menu").getBoundingClientRect().top, rvTop = $("reviews").getBoundingClientRect().top;
+    const cur = menuTop < 200 ? 1 : rvTop < 300 ? 2 : 0;
+    tabs.forEach((t,i) => t.classList.toggle("on", i === cur));
+  }, {passive:true});
 </script>
 </body>
 </html>
